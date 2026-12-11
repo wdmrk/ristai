@@ -68,8 +68,10 @@ nav .scroll a:hover{color:var(--ink)}
 .facts strong{display:block;font-family:"Inter Tight";font-size:24px;font-weight:800;color:var(--lime);white-space:nowrap}
 .facts span{font-size:13px;color:#d9d9d2}
 .q{font-size:clamp(28px,3.6vw,44px)}
-.bigq{padding:clamp(56px,10vw,128px) clamp(4px,3vw,40px)}
-.bigq p{font:800 clamp(30px,4.6vw,58px)/1.08 "Inter Tight",Inter,sans-serif;letter-spacing:-.025em;max-width:22ch;margin:0;text-wrap:balance}
+.bigq{padding:clamp(56px,10vw,128px) clamp(4px,3vw,40px) clamp(80px,13vw,176px)}
+.bigq .q1{font:800 clamp(30px,4.6vw,58px)/1.08 "Inter Tight",Inter,sans-serif;letter-spacing:-.025em;max-width:22ch;margin:0;text-wrap:balance}
+.bigq .ans{font:16px/1.6 Inter,system-ui,sans-serif;max-width:60ch;margin:clamp(28px,4vw,44px) 0 0;color:var(--ink)}
+.bigq .al{font:600 13px "JetBrains Mono",monospace;background:var(--lime);color:#111;padding:2px 7px;border-radius:3px;margin-right:6px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 48px;margin-top:14px}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
 .cols>div{border:1px solid var(--line);border-radius:8px;padding:18px}
@@ -174,7 +176,7 @@ button:disabled{opacity:.6;cursor:wait}
 
 <main class="page">
 
-<div class="bigq"><p>Om framtidens AI kan ge supermakter ett geopolitiskt övertag, hur troligt är det att du får använda den?</p></div>
+<div class="bigq"><p class="q1">Om framtidens AI kan ge supermakter ett geopolitiskt övertag, hur troligt är det att du får använda den?</p><p class="ans"><span class="al">Svar:</span> Den 9 december 2026 föreslogs identitetskontroll för nedladdning av öppna AI-modeller i USA. Anthropic ger redan bara godkända kunder sina bästa modeller. Kina föreslår exportkontroll. Dörrarna stängs.</p></div>
 
 <header class="card">
   <div class="head"><span class="eye">RIST · Nordisk AI-beredskap · Tillgång till frontier AI</span><span class="pill">01 / 08</span></div>
