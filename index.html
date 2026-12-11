@@ -131,6 +131,9 @@ input[type=range]{width:100%;height:40px;accent-color:#111;margin:0}
 .cvk{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:12px;font:13px "JetBrains Mono",monospace;color:var(--mut)}
 .cvk span{display:flex;align-items:center;gap:8px}.cvk .k{position:static;margin:0;display:inline-block;flex:none}
 @media(max-width:600px){.cvh,.cvr{grid-template-columns:minmax(0,1fr)}.cvh>span{display:none}.cvr{gap:6px}}
+.status{margin-top:14px;font-size:15px}.status .al{font:600 12px "JetBrains Mono",monospace;background:var(--lime);color:#111;padding:2px 7px;border-radius:3px;margin-right:6px}
+.priv p{font-size:14px;color:var(--mut);max-width:80ch}
+form details.full{display:block;margin-top:4px}
 .how{margin-top:12px}.how summary{cursor:pointer;font:600 13px "JetBrains Mono",monospace;padding:10px 0;min-height:44px}
 .crit td:nth-child(n+2){white-space:nowrap}.crit tr.rr td{background:#f8fbe6;font-weight:600}.fig .pb{font-weight:600}
 .fig .hit{fill:transparent}.fig .pt{cursor:default}.fig .pt:hover .pd{stroke-width:3}
@@ -196,8 +199,9 @@ button:disabled{opacity:.6;cursor:wait}
   <div class="head"><span class="eye">Uppdrag · Tre syften</span><span class="pill">02 / 08</span></div>
   <h2>Vad är RIST?</h2>
   <p>RIST säkerställer tillgång till lokal frontier AI för nordiska företag och myndigheter, oavsett vad som beslutas i omvärlden. Vi lagrar, driver och vidareutvecklar öppna modeller i Norden, under nordisk lag och med nordisk säkerhetsgranskning.</p>
+  <p class="status"><span class="al">Status</span> RIST drivs av Incirrata AB och är i uppstartsfas. Vi söker nu finansiering och partner för fas 1.</p>
   <div class="cols">
-    <div><span class="tag">Syfte 1 · Tillgång</span><h3>Nordisk modellreserv och API</h3><p>Akut säkra lokal tillgång till öppna modeller: vikter, konfigurationer, tokenizers och inferensprogramvara, speglade i tre länder och offline. Ovanpå det ett nordiskt API, en lokal motsvarighet till OpenRouter, så att företag kan byta modell utan att byta leverantörsland.</p></div>
+    <div><span class="tag">Syfte 1 · Tillgång</span><h3>Nordisk modellreserv och API</h3><p>Akut säkra lokal tillgång till öppna modeller: vikter, konfigurationer, tokenizers och inferensprogramvara, speglade i tre länder och offline. Ovanpå det ett nordiskt API, så att företag och myndigheter når modellerna under nordisk lag och kan byta modell utan att byta leverantörsland.</p></div>
     <div><span class="tag">Syfte 2 · Förmåga</span><h3>Eget frontier-labb</h3><p>Med både stängda frontiermodeller, så länge de finns tillgängliga, och open weight-modeller själva driva frontier-utvecklingen: post-training, reinforcement learning, distillation och automated AI research. Från fas 2 blir det egna nordiska frontier-modeller byggda på öppna vikter, öppet redovisade. Målet är förmåga till självförbättrande forskningsloopar (RSI) under nordisk kontroll.</p></div>
     <div class="new"><span class="tag">Syfte 3 · Beredskap och tillit</span><h3>AI som del av totalförsvaret</h3><p>Ett beredskapslager för AI, på samma sätt som vi lagrar läkemedel och drivmedel. Garanterad kapacitet för samhällsviktiga funktioner i kris, och en oberoende nordisk granskning av öppna modeller: bakdörrar, dataläckage, censur och säkerhet. Det ger myndigheter något de kan lita på och upphandla.</p></div>
   </div>
@@ -211,13 +215,11 @@ button:disabled{opacity:.6;cursor:wait}
   <div class="deb">
     <div>
       <span class="tag">Debatten om ”regulatory capture”</span>
-      <p>Kritiker, främst Vita husets tidigare AI-ansvarige David Sacks, menar att Anthropic driver på reglering som i praktiken gynnar de etablerade labben. Anthropic avvisar beskrivningen. Oavsett motiv visar debatten att reglerna för världens mest kapabla AI skrivs i Washington, av aktörer med stora kommersiella intressen, och att Norden saknar plats vid bordet.</p>
+      <p>Kritiker, främst Vita husets tidigare AI-ansvarige David Sacks, menar att de etablerade AI-labben driver på reglering som gynnar dem själva. Anthropic avvisar beskrivningen. Oavsett motiv skrivs reglerna för världens mest kapabla AI i Washington, och Norden saknar plats vid bordet.</p>
     </div>
     <ul>
       <li><b>Okt 2025.</b> Sacks anklagar Anthropic för en strategi för ”regulatory capture” byggd på skrämselpropaganda. Anthropic kallar påståendena felaktiga.</li>
-      <li><b>Feb och jul 2026.</b> Anthropic ger totalt 40 miljoner dollar till Public First Action, som motsätter sig att federal lag tar över delstaternas AI-lagar utan starkare federala skydd. Dario Amodei ger 1 miljon privat. Motsidans super PAC, Leading the Future, har samlat in över 125 miljoner dollar.</li>
-      <li><b>2026.</b> Enligt New York Times har OpenAI och Anthropic lobbat för att begränsa kinesiska öppna modeller. Anthropic säger att bolaget aldrig har förespråkat ett förbud mot öppna vikter, utan vill ha testning.</li>
-      <li><b>Aug 2026.</b> Sacks kallar Amodeis förslag om en federal AI-myndighet en ”DMV för AI”.</li>
+      <li><b>Feb och jul 2026.</b> Anthropic ger totalt 40 miljoner dollar till Public First Action, som motsätter sig att federal lag tar över delstaternas AI-lagar utan starkare federala skydd.</li>
     </ul>
   </div>
 </section>
@@ -308,7 +310,7 @@ button:disabled{opacity:.6;cursor:wait}
   </table></div>
   <div class="not">
     <h3>Kompetensen kan också försvinna</h3>
-    <p style="margin:0">Silo AI i Helsingfors, Europas största privata AI-labb och skaparen av de öppna nordiska modellerna Poro och Viking, köptes 2024 av amerikanska AMD för cirka 665 miljoner dollar. Teamet ingår i dag i AMD:s AI-grupp. RIST bygger kompetens som stannar under nordisk kontroll.</p>
+    <p style="margin:0">Silo AI i Helsingfors, Europas största privata AI-labb och skaparen av de öppna nordiska modellerna Poro och Viking, köptes 2024 av amerikanska AMD för cirka 665 miljoner dollar. Teamet gick efter köpet in i AMD:s AI-grupp. RIST bygger kompetens som stannar under nordisk kontroll.</p>
   </div>
 </section>
 
@@ -318,8 +320,8 @@ button:disabled{opacity:.6;cursor:wait}
   <div class="faq">
     <div><h3>Varför inte använda Berget AI eller evroc?</h3><p>De gör tillgången nordisk i dag och kör redan ledande öppna modeller. RIST gör något annat: säkrar att tillgången håller när nya släpp eller nedladdningar stryps, granskar modellerna oberoende och garanterar kapacitet i kris genom beredskapsavtal. Det är ett uppdrag som sällan lönar sig för en kommersiell aktör i fredstid.</p></div>
     <div><h3>Räcker det inte med AWS eller Azure i Sverige?</h3><p>Datan ligger då i Sverige, men bolagen lyder under amerikansk lag, som CLOUD Act och amerikanska exportregler. Lokal drift är inte samma sak som nordisk kontroll.</p></div>
-    <div><h3>Är det lagligt att lagra och köra modellerna?</h3><p>Ja, inom ramen för licenserna. De flesta öppna modeller får laddas ned, lagras och användas kommersiellt. Vissa, som Amazon Ergo och Kimi, har villkor för hostade tjänster eller över en intäktsgräns. RIST granskar varje licens, följer EU:s AI-förordning och är inte ett sätt att kringgå exportregler.</p></div>
-    <div><h3>Är kinesiska modeller säkra att använda?</h3><p>Inte utan granskning. När vikterna körs lokalt skickas ingen data till utvecklaren, till skillnad från deras appar och API:er. Men modellerna kan innehålla dold censur, oönskade beteenden eller svagheter. Därför granskar RIST dem innan de används i känsliga miljöer.</p></div>
+    <div><h3>Är det lagligt att lagra och köra modellerna?</h3><p>Ja, inom ramen för licenserna. De flesta öppna modeller får laddas ned, lagras och användas kommersiellt. Vissa, som Amazon Ergo och Kimi, har villkor för hostade tjänster eller över en intäktsgräns. RIST ska granska varje licens, följa EU:s AI-förordning och är inte ett sätt att kringgå exportregler.</p></div>
+    <div><h3>Är kinesiska modeller säkra att använda?</h3><p>Inte utan granskning. När vikterna körs lokalt skickas ingen data till utvecklaren, till skillnad från deras appar och API:er. Men modellerna kan innehålla dold censur, oönskade beteenden eller svagheter. Därför ska RIST granska dem innan de används i känsliga miljöer.</p></div>
     <div><h3>Hur tjänar RIST pengar?</h3><p>Genom beredskapsavtal, där kunden betalar en årlig avgift för garanterad kapacitet, och genom API-användning per token, granskningstjänster och lokala installationer. Kalkylen ovan visar att inferens till marknadspris ger liten marginal. Beredskapsavtalen är kärnan.</p></div>
     <div><h3>Vad händer om USA och Kina inte stramar åt?</h3><p>Då har Norden ändå fått säkerhetsgranskade modeller, en AI-tjänst under nordisk lag och ett eget labb. Beredskap fungerar som en försäkring: värdet ligger i att den finns när den behövs. Hittills pekar utvecklingen åt andra hållet.</p></div>
     <div><h3>Kan Norden verkligen nå frontier?</h3><p>Inte genom att bygga lika stora kluster som de amerikanska labben. Men de bästa öppna modellerna ligger nära frontier, och med post-training, reinforcement learning och automatiserad AI-forskning ovanpå dem kan ett nordiskt labb bygga egen förmåga till en bråkdel av kostnaden. Så byggs RIST:s egna modeller: på öppna frontier-vikter, öppet redovisat, från fas 2.</p></div>
@@ -337,7 +339,13 @@ button:disabled{opacity:.6;cursor:wait}
     <div><label for="fr">Jag är</label><select id="fr"><option>Investerare</option><option>Myndighet</option><option>Företag</option><option>Datacenter eller partner</option><option>Utvecklare</option></select></div>
     <input type="checkbox" id="fbot" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="full"><button class="btn" id="fb" type="submit">Skicka</button><p id="status" aria-live="polite"></p></div>
-    <p class="note full" style="margin:0">Vi använder dina uppgifter bara för att kontakta dig om RIST.</p>
+    <details class="how full"><summary>Så behandlar vi dina personuppgifter</summary>
+      <div class="priv">
+        <p>Personuppgiftsansvarig är Incirrata AB, som driver RIST. När du skickar formuläret behandlar vi ditt namn, din e-postadress och vilken roll du har valt, för att kunna svara dig och föra en dialog om RIST. Den rättsliga grunden är vårt berättigade intresse av att besvara förfrågningar.</p>
+        <p>Formuläret skickas via tjänsten Web3Forms, som drivs av Web3Creative i Indien och behandlar uppgifterna på servrar i USA som personuppgiftsbiträde. Web3Forms sparar inte själva meddelandet utan vidarebefordrar det till vår e-post. Uppgifter i tjänstens serverloggar raderas inom två månader. Vi sparar dina uppgifter så länge dialogen pågår och högst 24 månader därefter.</p>
+        <p>Du har rätt att begära tillgång till, rättelse eller radering av dina uppgifter och att invända mot behandlingen. Kontakta oss via formuläret ovan. Du kan också klaga hos Integritetsskyddsmyndigheten (IMY). Sajten använder inga kakor och inga analysverktyg, och typsnitten ligger på vår egen server.</p>
+      </div>
+    </details>
   </form>
 </section>
 
@@ -348,6 +356,8 @@ button:disabled{opacity:.6;cursor:wait}
     <li><a href="https://explainx.ai/blog/trace-act-gottheimer-moolenaar-open-weight-model-kyc-hugging-face-github-claimed-vs-verified-december-2026">TRACE Act: påstått och verifierat, ExplainX</a></li>
     <li><a href="https://www.skadden.com/insights/publications/2026/06/new-ai-executive-order">Exekutiv order 2 juni 2026, Skadden</a></li>
     <li><a href="https://www.securityweek.com/openai-and-anthropic-limit-new-ai-models-to-trump-approved-customers-during-cybersecurity-review/">Modeller begränsas till godkända kunder, SecurityWeek/AP</a></li>
+    <li><a href="https://www.nbcnews.com/tech/tech-news/anthropic-suspends-new-ai-models-fable-mythos-government-directive-rcna349901">Anthropic stänger nya modeller efter order, NBC News (jun 2026)</a></li>
+    <li><a href="https://www.lawfaremedia.org/article/a-kill-switch-for-frontier-ai">A Kill Switch for Frontier AI, Lawfare</a></li>
     <li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-gated-frontier-cyber-capability-20261030-c/">Gated frontier cyber capability, Cloud Security Alliance</a></li>
     <li><a href="https://thenextweb.com/news/china-curbing-overseas-access-top-ai-models">Kina överväger att begränsa utländsk åtkomst, TNW</a></li>
     <li><a href="https://the-decoder.com/china-plans-to-tighten-export-controls-on-open-weight-models-and-23-key-ai-technologies/">Kinas exportkontroll på 23 AI-teknologier, The Decoder</a></li>
@@ -357,10 +367,11 @@ button:disabled{opacity:.6;cursor:wait}
     <li><a href="https://the-decoder.com/trumps-ai-advisor-accuses-anthropic-of-regulatory-capture/">Sacks anklagar Anthropic, The Decoder (okt 2025)</a></li>
     <li><a href="https://www.anthropic.com/news/donate-public-first-action">Anthropics donation till Public First Action</a></li>
     <li><a href="https://www.eweek.com/news/anthropic-public-first-action-ai-regulation-funding/">Ökning till 40 miljoner dollar, eWeek</a></li>
-    <li><a href="https://news.bloomberglaw.com/tech-and-telecom-law/anthropics-amodei-rejects-open-model-ban-but-calls-for-testing">Amodei avvisar förbud mot öppna modeller, Bloomberg Law</a></li>
-    <li><a href="https://www.fortune.com/2026/08/18/david-sacks-says-anthropics-dario-amodei-wants-a-dmv-for-ai-but-plenty-of-industries-thrive-despite-safety-regulation/">Sacks om en ”DMV för AI”, Fortune (aug 2026)</a></li>
     <li><a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/">Amazon Ergo, TechCrunch</a></li>
     <li><a href="https://aws.amazon.com/products/ergo/">Amazon Ergo, licens och vanliga frågor, AWS</a></li>
+    <li><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash">DeepSeek V4.1 Flash, Hugging Face</a></li>
+    <li><a href="https://raw.githubusercontent.com/QwenLM/Qwen3.8-Flash-Next/main/README.md">Qwen3.8-Flash-Next, Qwen (GitHub)</a></li>
+    <li><a href="https://www.datacamp.com/blog/glm-5-3-flash-vs-qwen3-8-flash-next">GLM-5.3-Flash mot Qwen3.8-Flash-Next, DataCamp</a></li>
     <li><a href="https://slash-digital.io/en/insights/open-weight-models-2026/">Öppna modeller 2026: Kimi K3, Qwen3.8, DeepSeek V4.1</a></li>
     <li><a href="https://www.ericsson.com/en/news/2026/10/ericsson-and-partners-launch-sferical-one-ai-supercomputer">Sferical One, Ericsson</a></li>
     <li><a href="https://berget.ai/">Berget AI</a></li>
@@ -375,7 +386,7 @@ button:disabled{opacity:.6;cursor:wait}
     <li><a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HEB132">Nationell samordnare för svenska språkmodeller, dir. 2026:32</a></li>
     <li><a href="https://www.amcompute.com/gpu-cloud-prices/b300">Hyrpriser för B300, AMCompute (okt 2026)</a></li>
   </ol>
-  <div class="foot"><span>December 2026. Alla belopp är indikativa uppskattningar, inte offerter.</span><b>RIST · Nordisk AI-beredskap</b></div>
+  <div class="foot"><span>RIST drivs av Incirrata AB. December 2026. Alla belopp är indikativa uppskattningar, inte offerter.</span><b>RIST · Nordisk AI-beredskap</b></div>
 </section>
 
 </main>
@@ -386,20 +397,21 @@ const q=id=>document.getElementById(id);
 
 const events=[
  ['2 jun 2026','USA','us','Exekutiv order om frontiermodeller: frivillig statlig granskning 30 dagar före lansering. En hemligstämplad cyberbenchmark avgör vilka modeller som omfattas.','Skadden, Tom’s Hardware'],
+ ['12 jun 2026','USA','us','Handelsdepartementet beordrar Anthropic att stänga utländska medborgares åtkomst till de nya modellerna Fable 5 och Mythos 5. Anthropic stänger dem för alla kunder, och två veckor senare återställs åtkomsten bara för vissa organisationer.','NBC News, Lawfare'],
  ['Jun 2026','USA','us','OpenAI och Anthropic begränsar sina nyaste modeller till kunder som administrationen har godkänt, under en cybersäkerhetsgranskning.','AP via SecurityWeek'],
  ['Jul 2026','Kina','cn','Myndigheterna diskuterar med de största AI-bolagen att begränsa utländsk åtkomst till de mest avancerade modellerna, även öppna versioner.','Reuters via TNW'],
  ['Jul–nov 2026','USA','us','Administrationen överväger förbud mot kinesiska öppna modeller. Hugging Face, Meta, Microsoft, Mistral och Nvidia varnar i ett öppet brev för förhastade restriktioner. Senare uppgifter pekar mot riktade förbud.','The Decoder'],
  ['Jul 2026','USA','us','Chip Security Act, antagen i representanthuset med 369–22 röster, förs in i försvarsbudgeten. Den kan kräva platsverifiering av AI-chip. Ännu inte lag.','Columbia CGEP'],
  ['27 jul 2026','EU','eu','EU:s Digital Omnibus om AI träder i kraft. Kraven för högrisksystem skjuts fram, men skyldigheterna för generella AI-modeller ligger kvar för den som tillhandahåller eller anpassar dem.','Orrick'],
  ['16 okt 2026','Kina','cn','Handels- och vetenskapsministerierna föreslår exportkontroll på 23 AI-teknologier, bland dem stora modeller. API-åtkomst skiljs från överföring av själva tekniken. Uppgiften bygger på en enda källa.','Nvidias utvecklarforum, The Decoder'],
- ['Okt 2026','USA','us','Labbens program för ”trusted access” gör de mest cyberkapabla modellerna till ett privilegium med oklara geografiska villkor. Enligt Cloud Security Alliance beordrade handelsdepartementet Anthropic att stänga utländska medborgares åtkomst till två modeller.','Cloud Security Alliance'],
+ ['Okt 2026','USA','us','Labbens program för ”trusted access” gör de mest cyberkapabla modellerna till ett privilegium med oklara geografiska villkor.','Cloud Security Alliance'],
  ['9 dec 2026','USA','us','TRACE Act läggs fram av Josh Gottheimer (D) och John Moolenaar (R): plattformar som Hugging Face och GitHub ska identitetskontrollera den som laddar upp eller ned modeller med koppling till Kina, Iran och Nordkorea, samt modeller över gränser som handelsdepartementet sätter. Böter på upp till 50 000 dollar för plattformar och 10 000 för användare har rapporterats. Inte antagen, lagtexten ännu inte publicerad.','Crowdfund Insider, ExplainX']
 ];
 q('tl').innerHTML=events.map(e=>`<li><time>${e[0]}</time><span class="rg ${e[2]}">${e[1]}</span><div><p>${e[3]}</p><span class="src">Källa: ${e[4]}</span></div></li>`).join('');
 
 const phases=[
  ['Fas 1 · 0–12 månader','Säkra det som finns','≈ 8 M€',['Modellreserv: cirka 3 petabyte (PB) råkapacitet i tre nordiska länder plus offlinekopia (≈ 0,2 M€)','Egen källkodsspegel och byggkedja för vLLM, SGLang, llama.cpp och Ollama, utan beroende av Hugging Face eller GitHub','Granskning av de första modellerna och avtal med de första pilotkunderna','Nordiskt API på 8 noder med 8× B300 (≈ 3,9 M€) plus nät och säkerhet (≈ 0,8 M€)','Anpassning av mindre modeller med lätt finjustering för pilotkunder','Team på 15 personer, licens- och säkerhetsgranskning, drift (≈ 3,1 M€ per år)']],
- ['Fas 2 · 1–2 år','Bygga förmåga','≈ 85 M€',['RIST Lab med cirka 1 000 GPU:er, eget eller genom avtal med Sferical eller en EuroHPC AI-fabrik (≈ 55 M€, 1,5–2 MW)','Post-training, reinforcement learning, distillation och automated AI research på öppna frontier-modeller, med stängda modeller som verktyg så länge de finns tillgängliga','Första egna RIST-modellerna efter 18–24 månader: nordiska frontier-varianter och mindre destillerade modeller, öppet redovisade','API:t byggs ut till cirka 32 noder','Team på cirka 60 forskare och ingenjörer (≈ 12 M€ per år)']],
+ ['Fas 2 · 1–2 år','Bygga förmåga','≈ 85–100 M€',['RIST Lab med cirka 1 000 GPU:er, eget eller genom avtal med Sferical eller en EuroHPC AI-fabrik (≈ 55 M€, 1,5–2 MW)','Post-training, reinforcement learning, distillation och automated AI research på öppna frontier-modeller, med stängda modeller som verktyg så länge de finns tillgängliga','Första egna RIST-modellerna efter 18–24 månader: nordiska frontier-varianter och mindre destillerade modeller, öppet redovisade','API:t byggs ut till cirka 32 noder','Team på cirka 60 forskare och ingenjörer (≈ 12 M€ per år)']],
  ['Fas 3 · 2–5 år','Suverän frontier','1,5–3 md€',['Nordiskt konsortium av stater, industri och EU:s satsning på AI-gigafabriker','Fortsatt förträning på nordiska data och storskalig automatiserad AI-forskning','20 000 GPU:er eller fler och 50–100 MW, med Nordens billiga, fossilfria el som fördel','Förmåga till självförbättrande forskningsloopar (RSI) under nordisk kontroll och säkerhetsregim','Realistisk ambition: en snabb följare med egen förmåga, inte en budtävling med de största amerikanska klustren']]
 ];
 q('phases').innerHTML=phases.map(p=>`<div class="ph"><span class="tag">${p[0]}</span><h3>${p[1]}</h3><span class="amt">${p[2]}</span><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
@@ -407,9 +419,9 @@ q('phases').innerHTML=phases.map(p=>`<div class="ph"><span class="tag">${p[0]}</
 const models=[
  ['Amazon Ergo','Amazon (USA)','1,1 biljoner parametrar (MoE), cirka 55 miljarder aktiva','Ergo Open-Weights License. Hostad tjänst (MaaS) kräver separat avtal över en intäktsgräns','4× GB300 eller 8× B200, B300 eller GB200','Västlig flaggskeppsmodell för kod och agenter, släppt 1 dec 2026'],
  ['Kimi K3.1 Pro','Moonshot AI (Kina)','Checkpoint på cirka 1,56 TB i MXFP4','Egen licens med kommersiella villkor över en intäktsgräns','8× B300, 16× B200 eller 8× AMD MI355X','Leder flera publika benchmarks bland öppna modeller. Kräver en hel nod'],
- ['DeepSeek V4.1 Flash','DeepSeek (Kina)','Mellanstor, storlek verifieras','MIT','Mac Studio 512 GB','Lokal drift på arbetsstationer'],
- ['Qwen3.8-Flash-Next','Alibaba (Kina)','Mindre modell, storlek verifieras','Verifieras: Qwen3.8 finns under både Apache 2.0 och egen licens','Mac Studio eller största MacBook Pro','Bred lokal användning på arbetsstationer'],
- ['GLM-5.3-Flash','Z.ai (Kina)','Mindre version av GLM-5.3 (753 miljarder)','MIT','Mac Studio 256 GB eller mer','Lokal drift. Flaggskeppet GLM-5.3 körs på API-noderna']
+ ['DeepSeek V4.1 Flash','DeepSeek (Kina)','552 miljarder parametrar (MoE), 8–16 miljarder aktiva','MIT','Mac Studio 512 GB','Lokal drift på arbetsstationer'],
+ ['Qwen3.8-Flash-Next','Alibaba (Kina)','180 miljarder parametrar totalt, cirka 6 miljarder aktiva','Egen licens (Qwen Community License). Kontrollera villkoren före kommersiell användning','Mac Studio eller största MacBook Pro','Bred lokal användning på arbetsstationer'],
+ ['GLM-5.3-Flash','Z.ai (Kina)','320 miljarder parametrar (MoE), 18 miljarder aktiva. Mindre version av GLM-5.3','MIT','Mac Studio 256 GB eller mer','Lokal drift. Flaggskeppet GLM-5.3 körs på API-noderna']
 ];
 q('models').innerHTML=models.map(m=>`<tr>${m.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
 
