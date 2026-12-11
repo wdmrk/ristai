@@ -390,8 +390,8 @@ const draw=()=>{
     o+=T(n0+12,cy+26,'Exportkontroll nr 48','r')+T(n0+12,cy+43,'Utländsk åtkomst','r');
     const gx=tk.x+tw+gap/2;
     o+=T(gx,H/2-42,'garanterad','g','middle')+T(gx,H/2-25,'tillgång','g','middle');
-    o+=box(us,'USA',['stängda modeller','+ öppna vikter (Ergo)']);
-    o+=box(cn,'Kina',['öppna vikter','Kimi, DeepSeek,','Qwen, GLM']);
+    o+=box(us,'USA',['closed frontier','+ open weight (Ergo)']);
+    o+=box(cn,'Kina',['open weight','Kimi, DeepSeek,','Qwen, GLM']);
     o+=tank(tk);
     o+=box(ds,'Norden',['företag och','myndigheter'],'bx nd');
   }else{
@@ -407,8 +407,8 @@ const draw=()=>{
     o+=wideV(W/2,tk.y+th,ds.y,1);
     o+=T(ux+34,c0+CL/2+5,nar?'KYC':'TRACE Act · KYC','r')+T(cx+34,c0+CL/2+5,nar?'Export':'Exportkontroll','r');
     {const gy=(tk.y+th+ds.y)/2;o+=T(W/2+WW/2+10,gy-4,'garanterad','g')+T(W/2+WW/2+10,gy+13,'tillgång','g');}
-    o+=box(us,'USA',nar?['stängda och','öppna vikter']:['stängda modeller','+ öppna vikter']);
-    o+=box(cn,'Kina',['öppna vikter','Kimi, DeepSeek,','Qwen, GLM']);
+    o+=box(us,'USA',['closed frontier','+ open weight']);
+    o+=box(cn,'Kina',['open weight','Kimi, DeepSeek,','Qwen, GLM']);
     o+=tank(tk);
     o+=box(ds,'Norden',['företag och myndigheter'],'bx nd');
   }
