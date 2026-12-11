@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIST landningssida</title>
+<meta name="claude:search" content="Skiss på en landningssida för RIST, ett nordiskt initiativ för att säkra lokal tillgång till frontier AI och öppna modeller. Sidan förklarar syftet, regleringshoten från USA och Kina, en plan i tre faser och en kostnadskalkyl med reglage. Stilen liknar en analysrapport från en hedgefond papperston, vita kort, monospace-etiketter, limegröna markeringar och svarta faktarutor. Liknar ett investerarprospekt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: en analysrapport från en hedgefond, tät, daterad och sakligt kantig
+   IDEA researchnotis i kortformat: varje avsnitt är en sida med etikett, sidräknare och källrad
+   PICTURE flödesschema: USA och Kina matar Norden via ledningar med spärrar; RIST-lagret håller tillgången
+   COLOUR papper #f4f3ee, vita kort, svart bläck, lime #d4f04a för markeringar, rött för hot, grönt för garanterat flöde
+   TYPE Inter Tight 800 rubriker, Inter brödtext, JetBrains Mono etiketter och siffror
+   LAYOUT kort staplade i en spalt på max 1240px; inuti tvåspalt på bred skärm, en spalt på mobil */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ee,#111210);--card:light-dark(#ffffff,#1a1b18);--fig:light-dark(#fbfaf7,#151613);--ink:light-dark(#111111,#ecebe5);--mut:light-dark(#5d5d57,#a4a49b);--line:light-dark(#e1dfd6,#2d2e2a);--lime:#d4f04a;--red:light-dark(#d23b2f,#ff6f61);--redbg:light-dark(#fbe8e5,#3a1b18);--green:light-dark(#1d9a55,#3fd182);--box:#0e0e0d;--edge:light-dark(#bdbbb1,#3a3b36);--pipe:light-dark(#3a3a35,#c9c7bf)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;letter-spacing:-.025em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,56px);font-weight:800}
+h2{font-size:clamp(28px,3.3vw,40px);font-weight:800;margin-bottom:12px}
+h3{font-size:19px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit;text-underline-offset:3px}
+.mono,.eye,.pill,.tag,.note,.src,th,.res span,label,.facts span{font-family:"JetBrains Mono",ui-monospace,monospace}
+.page{max-width:1240px;margin:0 auto;padding:16px max(3vw,12px) 40px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,3vw,40px)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.eye{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);display:flex;align-items:center;gap:10px}
+.eye::before{content:"";width:5px;height:18px;background:var(--lime);border:1px solid var(--ink);border-radius:1px;flex:none}
+.pill{background:var(--box);color:var(--lime);font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.sub{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--mut);margin-top:10px}
+.note{font-size:13px;color:var(--mut)}
+nav{z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px max(3vw,12px)}
+nav b{font-family:"Inter Tight";font-weight:800;font-size:22px;letter-spacing:.02em;margin-right:auto}
+nav .scroll{display:flex;gap:18px;overflow-x:auto;white-space:nowrap}
+nav .scroll a{flex:none;text-decoration:none;font:13px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:8px 0}
+nav .scroll a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--lime);color:#111;border:1px solid #111;text-decoration:none;font:600 14px "JetBrains Mono",monospace;padding:9px 14px;border-radius:4px;cursor:pointer;min-height:40px}
+.btn:hover{filter:brightness(.95)}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+.lead{font-size:17px;margin:0}
+.fig{position:relative;min-height:400px;margin-top:24px;border:1px solid var(--line);border-radius:8px;background:var(--fig)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px "JetBrains Mono",monospace;fill:var(--ink);paint-order:stroke;stroke:var(--fig);stroke-width:4px}
+.fig .b{font:700 17px "Inter Tight",sans-serif;stroke:none}
+.fig .m{fill:var(--mut);stroke:none}
+.fig .tt{font:800 24px "Inter Tight",sans-serif;letter-spacing:.03em;stroke:none}
+.fig .lt{fill:#111;stroke:none;font-weight:600}
+.bx{fill:var(--card);stroke:var(--edge)}.nd{stroke:var(--green);stroke-width:1.5}
+.tk{fill:var(--card);stroke:var(--ink);stroke-width:1.5}.lv{fill:var(--lime)}
+.trkf{fill:var(--pipe)}.okf{fill:var(--green)}.clp{fill:var(--red)}
+.fig .r{fill:var(--red);font-weight:600}
+.fig .g{fill:var(--green);font-weight:600}
+.trk{stroke:var(--pipe);stroke-width:8;fill:none;stroke-linecap:butt;stroke-linejoin:miter}.flw{stroke:var(--mut);stroke-width:2;fill:none}.ok{stroke:var(--green);stroke-width:3;fill:none}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:16px}
+.facts div{background:var(--box);color:#fff;border-radius:6px;padding:14px 16px}
+.facts strong{display:block;font-family:"Inter Tight";font-size:24px;font-weight:800;color:var(--lime);white-space:nowrap}
+.facts span{font-size:13px;color:#d9d9d2}
+.q{font-size:clamp(28px,3.6vw,44px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 48px;margin-top:14px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.cols>div{border:1px solid var(--line);border-radius:8px;padding:18px}
+.cols>div.new{background:light-dark(#f8fbe6,#20240f)}
+.tag{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);display:block;margin-bottom:8px}
+.not{margin-top:16px;padding:18px 20px;border:1px dashed var(--mut);border-radius:8px}
+.tl{list-style:none;margin:18px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:8.5em 4.5em minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.tl time{font:600 14px "JetBrains Mono",monospace;white-space:nowrap}
+.rg{font:600 12px "JetBrains Mono",monospace;border-radius:3px;padding:2px 7px;height:fit-content;width:fit-content;border:1px solid var(--ink)}
+.us{background:var(--ink);color:var(--card)}.cn{background:var(--red);color:#fff;border-color:var(--red)}.eu{background:transparent}
+.tl p{margin:0}
+.src{font-size:12px;color:var(--mut)}
+.deb{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;background:var(--redbg);border-radius:8px;padding:22px}
+.deb ul{margin:0;padding-left:18px}
+.deb li{margin-bottom:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:16px}
+th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:600;border-bottom:1px solid var(--ink)}
+td:first-child{font-weight:600}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.ph{border:1px solid var(--line);border-radius:8px;padding:18px}
+.ph .amt{display:inline-block;font:800 clamp(26px,2.8vw,34px) "Inter Tight",sans-serif;white-space:nowrap;margin:6px 0 2px;background:var(--lime);color:#111;border:1px solid #111;border-radius:4px;padding:0 8px}
+.ph ul{padding-left:18px;margin:12px 0 0;font-size:15px}
+.ph li{margin-bottom:6px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;margin-top:20px;align-items:start}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;margin-top:14px}
+.ctl output{font-weight:400;white-space:nowrap}
+input[type=range]{width:100%;height:40px;accent-color:#111;margin:0}
+.res{background:var(--box);color:#fff;border-radius:8px;padding:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.res .hd{grid-column:1/-1;font:600 12px "JetBrains Mono",monospace;background:var(--lime);color:#111;width:fit-content;padding:2px 8px;border-radius:3px;text-transform:uppercase}
+.res div span{display:block;font-size:12px;color:#b9b9b1}
+.res div b{font:800 clamp(24px,2.6vw,30px) "Inter Tight",sans-serif;white-space:nowrap}
+.res .wide{grid-column:1/-1;border-top:1px solid #333;padding-top:14px}
+.res .wide b{color:var(--lime)}
+.meter{height:10px;background:#2a2a28;border-radius:2px;margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--lime)}
+.risk{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:4px 32px;margin-top:16px}
+.risk p{margin:0 0 12px;font-size:15px}
+form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
+form label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:4px}
+input,select{font:16px Inter,sans-serif;width:100%;padding:10px 12px;border-radius:4px;border:1px solid var(--mut);background:var(--card);color:var(--ink);min-height:44px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+form .full{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+#status{font-size:13px;color:var(--mut);margin:0}
+.src-list{columns:2 22em;font-size:13px;color:var(--mut);padding-left:18px;margin:0}
+.src-list li{margin-bottom:6px;break-inside:avoid}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font:13px "JetBrains Mono",monospace;color:var(--mut);border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.foot b{color:var(--ink)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+@media(max-width:900px){.top,.two,.deb,.calc{grid-template-columns:minmax(0,1fr)}.cols,.phases{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:1140px){.fig{min-height:620px}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font:400 12px "JetBrains Mono",monospace}.tl li{grid-template-columns:minmax(0,1fr) auto}.tl li>div{grid-column:1/-1}form{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:minmax(0,1fr)}.head .pill{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav><div class="in">
+  <b>RIST</b>
+  <div class="scroll">
+    <a href="#varfor">Varför</a><a href="#uppdrag">Vad är RIST</a><a href="#hot">Hoten</a><a href="#plan">Plan</a><a href="#kalkyl">Kalkyl</a>
+  </div>
+  <a class="btn" href="#kontakt">Kontakta oss</a>
+</div></nav>
+
+<main class="page">
+
+<header class="card">
+  <div class="head"><span class="eye">RIST · Nordisk AI-beredskap · Tillgång till frontier AI</span><span class="pill">01 / 07</span></div>
+  <div class="top">
+    <h1>Norden behöver säkra tillgång till egna frontier AI-modeller</h1>
+    <div class="lead"><p>Både USA och Kina går snabbt mot att begränsa tillgången till de mest kapabla AI-modellerna (frontier), och samtidigt reglera de öppna modellerna (open weight).</p><p style="margin:0">RIST säkrar lokal tillgång till frontier open weight AI för nordiska företag och myndigheter, oavsett vad som beslutas i omvärlden. RIST säkrar modeller, drift och kompetens i Norden, under nordisk lag, och driver lokal utveckling av frontier AI, innan portarna stängs.</p></div>
+  </div>
+  <div class="fig" id="flowfig" role="img" aria-label="Flödesschema: breda flöden av AI från USA och Kina stramas åt av nya regler till smala ledningar. RIST-lagret i Norden håller tillgången till nordiska företag och myndigheter även om flödet stryps."><svg id="flow"></svg></div>
+  <div class="facts">
+    <div><strong>9 dec 2026</strong><span>TRACE Act läggs fram i USA: identitetskontroll för nedladdning av öppna modeller</span></div>
+    <div><strong>16 okt 2026</strong><span>Kina föreslår exportkontroll på 23 AI-teknologier, bland dem stora modeller</span></div>
+    <div><strong>≈ 8 M€</strong><span>Fas 1: modellreserv och nordiskt API på 12 månader</span></div>
+  </div>
+</header>
+
+<section class="card" id="varfor">
+  <div class="head"><span class="eye">Varför · Lärdomen från GPS</span><span class="pill">02 / 07</span></div>
+  <h2 class="q">Om den kommande superintelligensen kan ge ett avgörande geopolitiskt övertag, hur troligt är det att du får använda den?</h2>
+  <div class="two">
+    <p>Vi har sett det förut. Fram till maj 2000 försämrade USA medvetet den civila GPS-signalen till ungefär hundra meters precision. Den bästa kapaciteten var reserverad för militären. Europa svarade med att bygga Galileo.</p>
+    <p>I dag erbjuds de mest cyberkapabla modellerna bara till godkända kunder, och både USA och Kina rör sig mot reglering av öppna modeller.</p>
+  </div>
+</section>
+
+<section class="card" id="uppdrag">
+  <div class="head"><span class="eye">Uppdrag · Tre syften</span><span class="pill">03 / 07</span></div>
+  <h2>Vad är RIST?</h2>
+  <p>RIST säkerställer tillgång till lokal frontier AI för nordiska företag och myndigheter, oavsett vad som beslutas i omvärlden. Vi lagrar, driver och vidareutvecklar öppna modeller i Norden, under nordisk lag och med nordisk säkerhetsgranskning.</p>
+  <div class="cols">
+    <div><span class="tag">Syfte 1 · Tillgång</span><h3>Nordisk modellreserv och API</h3><p>Akut säkra lokal tillgång till öppna modeller: vikter, konfigurationer, tokenizers och inferensprogramvara, speglade i tre länder och offline. Ovanpå det ett nordiskt API, en lokal motsvarighet till OpenRouter, så att företag kan byta modell utan att byta leverantörsland.</p></div>
+    <div><span class="tag">Syfte 2 · Förmåga</span><h3>Eget frontier-labb</h3><p>Med både stängda frontiermodeller, så länge de finns tillgängliga, och open weight-modeller själva driva frontier-utvecklingen: post-training, reinforcement learning, distillation och automated AI research, med målet att bygga förmåga till självförbättrande forskningsloopar (RSI) under nordisk kontroll.</p></div>
+    <div class="new"><span class="tag">Syfte 3 · Beredskap och tillit</span><h3>AI som del av totalförsvaret</h3><p>Ett beredskapslager för AI, på samma sätt som vi lagrar läkemedel och drivmedel. Garanterad kapacitet för samhällsviktiga funktioner i kris, och en oberoende nordisk granskning av öppna modeller: bakdörrar, dataläckage, censur och säkerhet. Det ger myndigheter något de kan lita på och upphandla.</p></div>
+  </div>
+  <div class="not">
+    <h3>Vad RIST inte är</h3>
+    <p style="margin:0">RIST är inget datacenterbolag. Norden bygger redan beräkningskraft: Sferical One i Linköping (1 152 Nvidia-GPU:er, invigd i oktober 2026) och Nscales campus i Narvik, vars kapacitet Microsoft hyr från 2027. RIST är lagret ovanpå: modellerna, driften och kompetensen som avgör om kapaciteten går att använda när tillgången utifrån stryps.</p>
+  </div>
+</section>
+
+<section class="card" id="hot">
+  <div class="head"><span class="eye">Hoten · Reglering och åtgärder 2026</span><span class="pill">04 / 07</span></div>
+  <h2>Båda supermakterna stramar åt samtidigt</h2>
+  <p>Ingen lag som förbjuder öppna modeller har antagits. Men under 2026 har en rad förslag, order och åtgärder pekat åt samma håll, från både USA och Kina. Sammantaget riskerar Norden att hamna i en kniptång.</p>
+  <ol class="tl" id="tl"></ol>
+  <div class="deb">
+    <div>
+      <span class="tag">Debatten om ”regulatory capture”</span>
+      <p>Kritiker, främst Vita husets tidigare AI-ansvarige David Sacks, menar att Anthropic driver på reglering som i praktiken gynnar de etablerade labben. Anthropic avvisar beskrivningen. Oavsett motiv visar debatten att reglerna för världens mest kapabla AI skrivs i Washington, av aktörer med stora kommersiella intressen, och att Norden saknar plats vid bordet.</p>
+    </div>
+    <ul>
+      <li><b>Okt 2025.</b> Sacks anklagar Anthropic för en strategi för ”regulatory capture” byggd på skrämselpropaganda. Anthropic kallar påståendena felaktiga.</li>
+      <li><b>Feb och jul 2026.</b> Anthropic ger totalt 40 miljoner dollar till Public First Action, som motsätter sig att federal lag tar över delstaternas AI-lagar utan starkare federala skydd. Dario Amodei ger 1 miljon privat. Motsidans super PAC, Leading the Future, har samlat in över 125 miljoner dollar.</li>
+      <li><b>2026.</b> Enligt New York Times har OpenAI och Anthropic lobbat för att begränsa kinesiska öppna modeller. Anthropic säger att bolaget aldrig har förespråkat ett förbud mot öppna vikter, utan vill ha testning.</li>
+      <li><b>Aug 2026.</b> Sacks kallar Amodeis förslag om en federal AI-myndighet en ”DMV för AI”.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="card" id="plan">
+  <div class="head"><span class="eye">Plan · Tre faser</span><span class="pill">05 / 07</span></div>
+  <h2>Säkra, bygga, leda</h2>
+  <p>På kort sikt handlar det om att säkra det som redan finns. På lång sikt handlar det om att kunna skapa det själva.</p>
+  <div class="phases" id="phases"></div>
+
+  <h3 style="margin-top:36px">Modellerna vi säkrar först</h3>
+  <p>De mest kapabla öppna modellerna per december 2026. Fyra av fem kommer från Kina, vilket gör en robust säkerhetsgranskning nödvändig. Kina överväger dessutom att begränsa framtida releaser, så det som finns i dag har ett stort värde för framtiden.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Modell</th><th>Utvecklare</th><th>Storlek</th><th>Licens</th><th>Hårdvara</th><th>Roll i RIST</th></tr></thead>
+    <tbody id="models"></tbody>
+  </table></div>
+  <p class="note" style="margin-top:10px">Hårdvarukraven kommer från underlaget och sekundära källor och ska verifieras mot officiella modellkort före investeringsbeslut.</p>
+</section>
+
+<section class="card" id="kalkyl">
+  <div class="head"><span class="eye">Kalkyl · Inferens i fas 1</span><span class="pill">06 / 07</span></div>
+  <h2>Vad det kräver</h2>
+  <p>Lagring är billigt: hela modellreserven ryms på några petabyte (PB) för en kvarts miljon euro. Det dyra är beräkningskraft, människor och rätten att köra modellerna. Ändra reglagen för att se hur kapacitet och ekonomi hänger ihop.</p>
+  <div class="calc">
+    <div class="ctl">
+      <label for="n">Inferensnoder (8× B300) <output id="nO"></output></label>
+      <input type="range" id="n" min="2" max="64" step="1" value="8">
+      <label for="tps">Genomströmning per nod, token/s <output id="tpsO"></output></label>
+      <input type="range" id="tps" min="2000" max="16000" step="500" value="6000">
+      <label for="util">Beläggning <output id="utilO"></output></label>
+      <input type="range" id="util" min="20" max="90" step="5" value="60">
+      <label for="price">Pris, € per miljon token <output id="priceO"></output></label>
+      <input type="range" id="price" min="0.5" max="6" step="0.25" value="2">
+      <p class="note" style="margin-top:14px">Antaganden: 480 000 € per nod inklusive nätverk, härlett från europeiska hyrpriser på cirka 54–76 dollar i timmen och återbetalning på 13–17 månader. 14 kW per nod, PUE 1,2, el 0,07 €/kWh, colocation 180 € per kW och månad, avskrivning på fyra år. Personal ingår inte.</p>
+    </div>
+    <div class="res" aria-live="polite">
+      <span class="hd">Resultat · indikativt</span>
+      <div><span>Token per dag</span><b id="oTok"></b></div>
+      <div><span>Effektbehov</span><b id="oKw"></b></div>
+      <div><span>Investering hårdvara</span><b id="oCap"></b></div>
+      <div><span>Årskostnad drift och avskrivning</span><b id="oOp"></b></div>
+      <div class="wide"><span>Årsintäkt vid valt pris</span><b id="oRev"></b>
+        <div class="meter"><i id="oBar"></i></div>
+        <span id="oCov" style="margin-top:8px"></span></div>
+    </div>
+  </div>
+  <p style="margin-top:22px">Slutsatsen för investerare: med tokenpriser i nivå med de stora molnen bär inferensen sig själv men ger liten marginal. Affären ligger i <b>beredskapsavtal</b>, där företag och myndigheter betalar en årlig avgift för garanterad kapacitet, ungefär som en försäkring, plus granskningstjänster och lokala installationer.</p>
+
+  <h3 style="margin-top:32px">Utmaningar vi tar på allvar</h3>
+  <div class="risk">
+    <p><b>Chipen är amerikanska.</b> Vikter utan hårdvara räcker inte. RIST behöver en hårdvarureserv och flera leverantörer, även AMD. Chip Security Act kan kräva platsverifiering av AI-chip.</p>
+    <p><b>Licenser.</b> Amazon Ergo kräver separat avtal för hostad tjänst, och Kimis licens har villkor över en intäktsgräns. Varje modell kräver juridisk granskning.</p>
+    <p><b>Kinesiska vikter.</b> De bästa öppna modellerna är kinesiska. Utan oberoende granskning kommer myndigheter inte att använda dem.</p>
+    <p><b>Exportregler.</b> Amerikanska vikter kan i framtiden omfattas av exportkontroll. RIST ska vara fullt regelefterlevande, inte ett sätt att kringgå regler.</p>
+    <p><b>Talang.</b> Frontierlabben betalar löner Norden inte kan matcha. Mission, suveränitet och livskvalitet måste väga upp.</p>
+    <p><b>Efterfrågan i fredstid.</b> Stängda modeller är ofta bättre och billigare. Därför bygger affären på beredskapslogik, inte på att slå dem på pris.</p>
+  </div>
+</section>
+
+<section class="card" id="kontakt">
+  <div class="head"><span class="eye">Kontakt</span><span class="pill">07 / 07</span></div>
+  <h2>Var med och bygg Nordens AI-beredskap</h2>
+  <form id="f" novalidate>
+    <div><label for="fn">Namn</label><input id="fn" autocomplete="name" required></div>
+    <div><label for="fe">E-post</label><input id="fe" type="email" autocomplete="email" required></div>
+    <div><label for="fr">Jag är</label><select id="fr"><option>Investerare</option><option>Myndighet</option><option>Företag</option><option>Datacenter eller partner</option><option>Utvecklare</option></select></div>
+    <div class="full"><button class="btn" type="submit">Skicka</button><p id="status">Skiss: formuläret är inte kopplat ännu.</p></div>
+  </form>
+</section>
+
+<section class="card">
+  <div class="head"><span class="eye">Källor</span></div>
+  <ol class="src-list">
+    <li><a href="https://www.crowdfundinsider.com/2026/12/328787-bipartisan-trace-act-would-require-kyc-identity-checks-for-users-of-open-weight-ai-models-and-hacking-tools/">TRACE Act, Crowdfund Insider (dec 2026)</a></li>
+    <li><a href="https://explainx.ai/blog/trace-act-gottheimer-moolenaar-open-weight-model-kyc-hugging-face-github-claimed-vs-verified-december-2026">TRACE Act: påstått och verifierat, ExplainX</a></li>
+    <li><a href="https://www.skadden.com/insights/publications/2026/06/new-ai-executive-order">Exekutiv order 2 juni 2026, Skadden</a></li>
+    <li><a href="https://www.securityweek.com/openai-and-anthropic-limit-new-ai-models-to-trump-approved-customers-during-cybersecurity-review/">Modeller begränsas till godkända kunder, SecurityWeek/AP</a></li>
+    <li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-gated-frontier-cyber-capability-20261030-c/">Gated frontier cyber capability, Cloud Security Alliance</a></li>
+    <li><a href="https://thenextweb.com/news/china-curbing-overseas-access-top-ai-models">Kina överväger att begränsa utländsk åtkomst, TNW</a></li>
+    <li><a href="https://the-decoder.com/china-plans-to-tighten-export-controls-on-open-weight-models-and-23-key-ai-technologies/">Kinas exportkontroll på 23 AI-teknologier, The Decoder</a></li>
+    <li><a href="https://the-decoder.com/us-reportedly-favors-selective-bans-over-blanket-restrictions-on-chinese-open-weight-models-citing-security-concerns/">USA och kinesiska öppna modeller, The Decoder</a></li>
+    <li><a href="https://www.energypolicy.columbia.edu/congress-asserts-itself-in-closing-ai-chip-loopholes/">Chip Security Act, Columbia CGEP</a></li>
+    <li><a href="https://www.orrick.com/en/Insights/2026/05/EUs-Digital-Omnibus-on-AI-7-Key-Changes-You-Need-to-Know">EU:s Digital Omnibus om AI, Orrick</a></li>
+    <li><a href="https://the-decoder.com/trumps-ai-advisor-accuses-anthropic-of-regulatory-capture/">Sacks anklagar Anthropic, The Decoder (okt 2025)</a></li>
+    <li><a href="https://www.anthropic.com/news/donate-public-first-action">Anthropics donation till Public First Action</a></li>
+    <li><a href="https://www.eweek.com/news/anthropic-public-first-action-ai-regulation-funding/">Ökning till 40 miljoner dollar, eWeek</a></li>
+    <li><a href="https://news.bloomberglaw.com/tech-and-telecom-law/anthropics-amodei-rejects-open-model-ban-but-calls-for-testing">Amodei avvisar förbud mot öppna modeller, Bloomberg Law</a></li>
+    <li><a href="https://www.fortune.com/2026/08/18/david-sacks-says-anthropics-dario-amodei-wants-a-dmv-for-ai-but-plenty-of-industries-thrive-despite-safety-regulation/">Sacks om en ”DMV för AI”, Fortune (aug 2026)</a></li>
+    <li><a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/">Amazon Ergo, TechCrunch</a></li>
+    <li><a href="https://slash-digital.io/en/insights/open-weight-models-2026/">Öppna modeller 2026: Kimi K3, Qwen3.8, DeepSeek V4.1</a></li>
+    <li><a href="https://www.ericsson.com/en/news/2026/10/ericsson-and-partners-launch-sferical-one-ai-supercomputer">Sferical One, Ericsson</a></li>
+    <li><a href="https://www.itpro.com/uk/infrastructure/has-another-openai-stargate-project-hit-the-rocks">Stargate Norway och Nscale, ITPro</a></li>
+    <li><a href="https://www.amcompute.com/gpu-cloud-prices/b300">Hyrpriser för B300, AMCompute (okt 2026)</a></li>
+  </ol>
+  <div class="foot"><span>Skiss, december 2026. Alla belopp är indikativa uppskattningar, inte offerter.</span><b>RIST · Nordisk AI-beredskap</b></div>
+</section>
+
+</main>
+
+<script>
+{
+const q=id=>document.getElementById(id);
+
+const events=[
+ ['2 jun 2026','USA','us','Exekutiv order om frontiermodeller: frivillig statlig granskning 30 dagar före lansering. En hemligstämplad cyberbenchmark avgör vilka modeller som omfattas.','Skadden, Tom’s Hardware'],
+ ['Jun 2026','USA','us','OpenAI och Anthropic begränsar sina nyaste modeller till kunder som administrationen har godkänt, under en cybersäkerhetsgranskning.','AP via SecurityWeek'],
+ ['Jul 2026','Kina','cn','Myndigheterna diskuterar med de största AI-bolagen att begränsa utländsk åtkomst till de mest avancerade modellerna, även öppna versioner.','Reuters via TNW'],
+ ['Jul–nov 2026','USA','us','Administrationen överväger förbud mot kinesiska öppna modeller. Hugging Face, Meta, Microsoft, Mistral och Nvidia varnar i ett öppet brev för förhastade restriktioner. Senare uppgifter pekar mot riktade förbud.','The Decoder'],
+ ['Jul 2026','USA','us','Chip Security Act, antagen i representanthuset med 369–22 röster, förs in i försvarsbudgeten. Den kan kräva platsverifiering av AI-chip. Ännu inte lag.','Columbia CGEP'],
+ ['27 jul 2026','EU','eu','EU:s Digital Omnibus om AI träder i kraft. Kraven för högrisksystem skjuts fram, men skyldigheterna för generella AI-modeller ligger kvar för den som tillhandahåller eller anpassar dem.','Orrick'],
+ ['16 okt 2026','Kina','cn','Handels- och vetenskapsministerierna föreslår exportkontroll på 23 AI-teknologier, bland dem stora modeller. API-åtkomst skiljs från överföring av själva tekniken. Uppgiften bygger på en enda källa.','Nvidias utvecklarforum, The Decoder'],
+ ['Okt 2026','USA','us','Labbens program för ”trusted access” gör de mest cyberkapabla modellerna till ett privilegium med oklara geografiska villkor. Enligt Cloud Security Alliance beordrade handelsdepartementet Anthropic att stänga utländska medborgares åtkomst till två modeller.','Cloud Security Alliance'],
+ ['9 dec 2026','USA','us','TRACE Act läggs fram av Josh Gottheimer (D) och John Moolenaar (R): plattformar som Hugging Face och GitHub ska identitetskontrollera den som laddar upp eller ned modeller med koppling till Kina, Iran och Nordkorea, samt modeller över gränser som handelsdepartementet sätter. Böter på upp till 50 000 dollar för plattformar och 10 000 för användare har rapporterats. Inte antagen, lagtexten ännu inte publicerad.','Crowdfund Insider, ExplainX']
+];
+q('tl').innerHTML=events.map(e=>`<li><time>${e[0]}</time><span class="rg ${e[2]}">${e[1]}</span><div><p>${e[3]}</p><span class="src">Källa: ${e[4]}</span></div></li>`).join('');
+
+const phases=[
+ ['Fas 1 · 0–12 månader','Säkra det som finns','≈ 8 M€',['Modellreserv: cirka 3 petabyte (PB) råkapacitet i tre nordiska länder plus offlinekopia (≈ 0,2 M€)','Egen källkodsspegel och byggkedja för vLLM, SGLang, llama.cpp och Ollama, utan beroende av Hugging Face eller GitHub','Nordiskt API på 8 noder med 8× B300 (≈ 3,9 M€) plus nät och säkerhet (≈ 0,8 M€)','Team på 15 personer, licens- och säkerhetsgranskning, drift (≈ 3,1 M€ per år)']],
+ ['Fas 2 · 1–2 år','Bygga förmåga','≈ 85 M€',['RIST Lab med cirka 1 000 GPU:er, eget eller genom avtal med Sferical eller en EuroHPC AI-fabrik (≈ 55 M€, 1,5–2 MW)','Post-training, reinforcement learning, distillation och automated AI research med stängda och öppna modeller','Egna nordiska modeller för språk, industri och försvar','API:t byggs ut till cirka 32 noder','Team på cirka 60 forskare och ingenjörer (≈ 12 M€ per år)']],
+ ['Fas 3 · 2–5 år','Suverän frontier','1,5–3 md€',['Nordiskt konsortium av stater, industri och EU:s satsning på AI-gigafabriker','20 000 GPU:er eller fler och 50–100 MW, med Nordens billiga, fossilfria el som fördel','Förmåga till självförbättrande forskningsloopar (RSI) under nordisk kontroll och säkerhetsregim','Realistisk ambition: en snabb följare med egen förmåga, inte en budtävling med de största amerikanska klustren']]
+];
+q('phases').innerHTML=phases.map(p=>`<div class="ph"><span class="tag">${p[0]}</span><h3>${p[1]}</h3><span class="amt">${p[2]}</span><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const models=[
+ ['Amazon Ergo','Amazon (USA)','1,1 biljoner parametrar (MoE), cirka 55 miljarder aktiva','Ergo Open-Weights License. Hostad tjänst kräver separat avtal','4× GB300 eller 8× B200, B300 eller GB200','Västlig flaggskeppsmodell för kod och agenter, släppt 1 dec 2026'],
+ ['Kimi K3.1 Pro','Moonshot AI (Kina)','Checkpoint på cirka 1,56 TB i MXFP4','Egen licens med kommersiella villkor över en intäktsgräns','8× B300, 16× B200 eller 8× AMD MI355X','Leder flera publika benchmarks bland öppna modeller. Kräver en hel nod'],
+ ['DeepSeek V4.1 Flash','DeepSeek (Kina)','Mellanstor, storlek verifieras','MIT','Mac Studio 512 GB','Lokal drift på arbetsstationer'],
+ ['Qwen3.8-Flash-Next','Alibaba (Kina)','Mindre modell, storlek verifieras','Verifieras: Qwen3.8 finns under både Apache 2.0 och egen licens','Mac Studio eller största MacBook Pro','Bred lokal användning på arbetsstationer'],
+ ['GLM-5.3-Flash','Z.ai (Kina)','Mindre version av GLM-5.3 (753 miljarder)','MIT','Mac Studio 256 GB eller mer','Lokal drift. Flaggskeppet GLM-5.3 körs på API-noderna']
+];
+q('models').innerHTML=models.map(m=>`<tr>${m.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+const nf=(x,d=0)=>x.toLocaleString('sv-SE',{maximumFractionDigits:d,minimumFractionDigits:d});
+const calc=()=>{
+  const n=+q('n').value,tps=+q('tps').value,u=+q('util').value/100,pr=+q('price').value;
+  q('nO').textContent=n;q('tpsO').textContent=nf(tps);q('utilO').textContent=Math.round(u*100)+' %';q('priceO').textContent=nf(pr,2)+' €';
+  const tok=n*tps*86400*u,kw=n*14*1.2,cap=n*0.48;
+  const op=cap/4+kw*8760*0.07/1e6+kw*180*12/1e6;
+  const rev=tok*365*pr/1e12;
+  q('oTok').textContent=nf(tok/1e9,2)+' md';
+  q('oKw').textContent=kw>=1000?nf(kw/1000,2)+' MW':nf(kw)+' kW';
+  q('oCap').textContent=nf(cap,1)+' M€';
+  q('oOp').textContent=nf(op,2)+' M€';
+  q('oRev').textContent=nf(rev,2)+' M€';
+  const cov=rev/op;
+  q('oBar').style.width=Math.min(100,cov*50)+'%';
+  q('oCov').textContent=`Täcker ${nf(cov*100)} % av drift och avskrivning, exklusive personal. Halva mätaren motsvarar 100 %.`;
+};
+['n','tps','util','price'].forEach(id=>q(id).addEventListener('input',calc));
+calc();
+
+q('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const ok=q('fn').value.trim()&&/\S+@\S+\.\S+/.test(q('fe').value);
+  q('status').textContent=ok?'Tack. I skissen skickas inget, men så här ser bekräftelsen ut.':'Fyll i namn och en giltig e-postadress.';
+});
+
+const s=q('flow'),fig=q('flowfig');
+const T=(x,y,t,c,a)=>`<text x="${x}" y="${y}"${a?` text-anchor="${a}"`:''}${c?` class="${c}"`:''}>${t}</text>`;
+const box=(b,title,lines,cls)=>{
+  const n=lines.length,y0=b.y+b.h/2-(n*18)/2+2;
+  return `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="8" class="${cls||'bx'}"/>`+
+   T(b.x+b.w/2,y0,title,'b','middle')+lines.map((t,i)=>T(b.x+b.w/2,y0+20+i*18,t,'m','middle')).join('');
+};
+const WW=28,NW=8,CL=28;
+const wideH=(x1,x2,y,ok)=>`<rect x="${x1}" y="${y-WW/2}" width="${x2-x1}" height="${WW}" class="${ok?'okf':'trkf'}"/>`;
+const wideV=(x,y1,y2,ok)=>`<rect x="${x-WW/2}" y="${y1}" width="${WW}" height="${y2-y1}" class="${ok?'okf':'trkf'}"/>`;
+const chokeH=(x,y)=>`<polygon class="trkf" points="${x},${y-WW/2} ${x+CL},${y-NW/2} ${x+CL},${y+NW/2} ${x},${y+WW/2}"/>`+
+  `<polygon class="clp" points="${x+2},${y-27} ${x+CL-2},${y-27} ${x+CL/2},${y-10}"/><polygon class="clp" points="${x+2},${y+27} ${x+CL-2},${y+27} ${x+CL/2},${y+10}"/>`;
+const chokeV=(x,y)=>`<polygon class="trkf" points="${x-WW/2},${y} ${x-NW/2},${y+CL} ${x+NW/2},${y+CL} ${x+WW/2},${y}"/>`+
+  `<polygon class="clp" points="${x-27},${y+2} ${x-27},${y+CL-2} ${x-10},${y+CL/2}"/><polygon class="clp" points="${x+27},${y+2} ${x+27},${y+CL-2} ${x+10},${y+CL/2}"/>`;
+const rp=(P,r)=>{let d=`M${P[0][0]},${P[0][1]}`;for(let i=1;i<P.length-1;i++){const [ax,ay]=P[i-1],[bx,by]=P[i],[cx,cy]=P[i+1];const l1=Math.hypot(bx-ax,by-ay),l2=Math.hypot(cx-bx,cy-by),k=Math.min(r,l1/2,l2/2);d+=` L${bx-(bx-ax)/l1*k},${by-(by-ay)/l1*k} Q${bx},${by} ${bx+(cx-bx)/l2*k},${by+(cy-by)/l2*k}`;}const z=P[P.length-1];return d+` L${z[0]},${z[1]}`;};
+const thin=P=>`<path class="trk" d="${rp(P,12)}"/>`;
+const tank=t=>{
+  const top=t.y+50,cx=t.x+t.w/2,lh=(t.y+t.h-10-top);
+  return `<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="12" class="tk"/>`+
+   T(cx,t.y+34,'RIST','tt','middle')+
+   `<rect x="${t.x+10}" y="${top}" width="${t.w-20}" height="${lh}" rx="6" class="lv"/>`+
+   ['modellreserv','inferens','frontier-labb'].map((w,i)=>T(cx,top+lh/2-14+i*18,w,'lt','middle')).join('');
+};
+const draw=()=>{
+  const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+  const m=20;let o='';
+  if(W>=1000){
+    const bw=Math.min(240,Math.max(200,W*.2)),bh=104,tw=Math.min(210,Math.max(180,W*.16)),th=Math.min(190,H-80),gap=170;
+    const us={x:m,y:28,w:bw,h:bh},cn={x:m,y:H-28-bh,w:bw,h:bh};
+    const ds={x:W-m-bw,y:H/2-48,w:bw,h:96},tk={x:W-m-bw-gap-tw,y:H/2-th/2,w:tw,h:th};
+    const sx=m+bw,uy=us.y+bh/2,cy=cn.y+bh/2,py=th/2-34;
+    const seg=Math.min(90,(tk.x-sx)*.26),c0=sx+seg,n0=c0+CL,mx=Math.max(n0+150,(sx+tk.x)/2+40);
+    o+=wideH(sx,c0,uy)+wideH(sx,c0,cy);
+    const xk=Math.max(n0+40,tk.x-44);
+    o+=thin([[n0,uy],[xk,uy],[xk,H/2-py],[tk.x,H/2-py]]);
+    o+=thin([[n0,cy],[xk,cy],[xk,H/2+py],[tk.x,H/2+py]]);
+    o+=chokeH(c0,uy)+chokeH(c0,cy);
+    o+=wideH(tk.x+tw,ds.x,H/2,1);
+    o+=T(n0+12,uy-30,'TRACE Act · KYC','r')+T(n0+12,uy-13,'Gated access','r');
+    o+=T(n0+12,cy+26,'Exportkontroll nr 48','r')+T(n0+12,cy+43,'Utländsk åtkomst','r');
+    const gx=tk.x+tw+gap/2;
+    o+=T(gx,H/2-42,'garanterad','g','middle')+T(gx,H/2-25,'tillgång','g','middle');
+    o+=box(us,'USA',['stängda modeller','+ öppna vikter (Ergo)']);
+    o+=box(cn,'Kina',['öppna vikter','Kimi, DeepSeek,','Qwen, GLM']);
+    o+=tank(tk);
+    o+=box(ds,'Norden',['företag och','myndigheter'],'bx nd');
+  }else{
+    const cw=Math.min(W-2*m,560),L=(W-cw)/2,g=14,bw=(cw-g)/2,bh=104,tw=Math.min(cw,220),th=150,nar=W<520;
+    const us={x:L,y:m,w:bw,h:bh},cn={x:L+bw+g,y:m,w:bw,h:bh};
+    const tk={x:W/2-tw/2,y:m+bh+150,w:tw,h:th},dw=Math.min(cw,260),ds={x:W/2-dw/2,y:H-m-92,w:dw,h:92};
+    const ux=us.x+bw/2,cx=cn.x+bw/2,y0=m+bh,c0=y0+44,n0=c0+CL,ty=tk.y;
+    o+=wideV(ux,y0,c0)+wideV(cx,y0,c0);
+    const yk=ty-34;
+    o+=thin([[ux,n0],[ux,yk],[W/2-34,yk],[W/2-34,ty]]);
+    o+=thin([[cx,n0],[cx,yk],[W/2+34,yk],[W/2+34,ty]]);
+    o+=chokeV(ux,c0)+chokeV(cx,c0);
+    o+=wideV(W/2,tk.y+th,ds.y,1);
+    o+=T(ux+34,c0+CL/2+5,nar?'KYC':'TRACE Act · KYC','r')+T(cx+34,c0+CL/2+5,nar?'Export':'Exportkontroll','r');
+    {const gy=(tk.y+th+ds.y)/2;o+=T(W/2+WW/2+10,gy-4,'garanterad','g')+T(W/2+WW/2+10,gy+13,'tillgång','g');}
+    o+=box(us,'USA',nar?['stängda och','öppna vikter']:['stängda modeller','+ öppna vikter']);
+    o+=box(cn,'Kina',['öppna vikter','Kimi, DeepSeek,','Qwen, GLM']);
+    o+=tank(tk);
+    o+=box(ds,'Norden',['företag och myndigheter'],'bx nd');
+  }
+  s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+}
+</script>
+</body>
+</html>
