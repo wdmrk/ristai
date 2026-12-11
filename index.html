@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RIST landningssida</title>
-<meta name="claude:search" content="Skiss på en landningssida för RIST, ett nordiskt initiativ för att säkra lokal tillgång till frontier AI och öppna modeller. Sidan förklarar syftet, regleringshoten från USA och Kina, en plan i tre faser och en kostnadskalkyl med reglage. Stilen liknar en analysrapport från en hedgefond papperston, vita kort, monospace-etiketter, limegröna markeringar och svarta faktarutor. Liknar ett investerarprospekt.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<title>RIST · Nordisk tillgång till frontier AI</title>
+<meta name="description" content="RIST säkrar lokal tillgång till frontier open weight AI för nordiska företag och myndigheter: modellreserv, nordiskt API, eget frontier-labb och AI-beredskap under nordisk lag.">
+<link rel="canonical" href="https://ristai.se/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ristai.se/">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:title" content="RIST · Norden behöver säkra tillgång till egna frontier AI-modeller">
+<meta property="og:description" content="USA och Kina begränsar tillgången till de mest kapabla AI-modellerna. RIST säkrar modeller, drift och kompetens i Norden, under nordisk lag.">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE work: en analysrapport från en hedgefond, tät, daterad och sakligt kantig
    IDEA researchnotis i kortformat: varje avsnitt är en sida med etikett, sidräknare och källrad
@@ -236,7 +241,7 @@ form .full{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:cen
   <h3 style="margin-top:32px">Utmaningar vi tar på allvar</h3>
   <div class="risk">
     <p><b>Chipen är amerikanska.</b> Vikter utan hårdvara räcker inte. RIST behöver en hårdvarureserv och flera leverantörer, även AMD. Chip Security Act kan kräva platsverifiering av AI-chip.</p>
-    <p><b>Licenser.</b> Amazon Ergo kräver separat avtal för hostad tjänst, och Kimis licens har villkor över en intäktsgräns. Varje modell kräver juridisk granskning.</p>
+    <p><b>Licenser.</b> Amazon Ergo kräver separat avtal för hostad tjänst (MaaS) över en intäktsgräns, och Kimis licens har villkor över en intäktsgräns. Varje modell kräver juridisk granskning.</p>
     <p><b>Kinesiska vikter.</b> De bästa öppna modellerna är kinesiska. Utan oberoende granskning kommer myndigheter inte att använda dem.</p>
     <p><b>Exportregler.</b> Amerikanska vikter kan i framtiden omfattas av exportkontroll. RIST ska vara fullt regelefterlevande, inte ett sätt att kringgå regler.</p>
     <p><b>Talang.</b> Frontierlabben betalar löner Norden inte kan matcha. Mission, suveränitet och livskvalitet måste väga upp.</p>
@@ -251,7 +256,7 @@ form .full{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:cen
     <div><label for="fn">Namn</label><input id="fn" autocomplete="name" required></div>
     <div><label for="fe">E-post</label><input id="fe" type="email" autocomplete="email" required></div>
     <div><label for="fr">Jag är</label><select id="fr"><option>Investerare</option><option>Myndighet</option><option>Företag</option><option>Datacenter eller partner</option><option>Utvecklare</option></select></div>
-    <div class="full"><button class="btn" type="submit">Skicka</button><p id="status">Skiss: formuläret är inte kopplat ännu.</p></div>
+    <div class="full"><button class="btn" type="submit">Skicka</button><p id="status">Formuläret aktiveras inom kort.</p></div>
   </form>
 </section>
 
@@ -274,12 +279,13 @@ form .full{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:cen
     <li><a href="https://news.bloomberglaw.com/tech-and-telecom-law/anthropics-amodei-rejects-open-model-ban-but-calls-for-testing">Amodei avvisar förbud mot öppna modeller, Bloomberg Law</a></li>
     <li><a href="https://www.fortune.com/2026/08/18/david-sacks-says-anthropics-dario-amodei-wants-a-dmv-for-ai-but-plenty-of-industries-thrive-despite-safety-regulation/">Sacks om en ”DMV för AI”, Fortune (aug 2026)</a></li>
     <li><a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/">Amazon Ergo, TechCrunch</a></li>
+    <li><a href="https://aws.amazon.com/products/ergo/">Amazon Ergo, licens och vanliga frågor, AWS</a></li>
     <li><a href="https://slash-digital.io/en/insights/open-weight-models-2026/">Öppna modeller 2026: Kimi K3, Qwen3.8, DeepSeek V4.1</a></li>
     <li><a href="https://www.ericsson.com/en/news/2026/10/ericsson-and-partners-launch-sferical-one-ai-supercomputer">Sferical One, Ericsson</a></li>
     <li><a href="https://www.itpro.com/uk/infrastructure/has-another-openai-stargate-project-hit-the-rocks">Stargate Norway och Nscale, ITPro</a></li>
     <li><a href="https://www.amcompute.com/gpu-cloud-prices/b300">Hyrpriser för B300, AMCompute (okt 2026)</a></li>
   </ol>
-  <div class="foot"><span>Skiss, december 2026. Alla belopp är indikativa uppskattningar, inte offerter.</span><b>RIST · Nordisk AI-beredskap</b></div>
+  <div class="foot"><span>December 2026. Alla belopp är indikativa uppskattningar, inte offerter.</span><b>RIST · Nordisk AI-beredskap</b></div>
 </section>
 
 </main>
@@ -309,7 +315,7 @@ const phases=[
 q('phases').innerHTML=phases.map(p=>`<div class="ph"><span class="tag">${p[0]}</span><h3>${p[1]}</h3><span class="amt">${p[2]}</span><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
 const models=[
- ['Amazon Ergo','Amazon (USA)','1,1 biljoner parametrar (MoE), cirka 55 miljarder aktiva','Ergo Open-Weights License. Hostad tjänst kräver separat avtal','4× GB300 eller 8× B200, B300 eller GB200','Västlig flaggskeppsmodell för kod och agenter, släppt 1 dec 2026'],
+ ['Amazon Ergo','Amazon (USA)','1,1 biljoner parametrar (MoE), cirka 55 miljarder aktiva','Ergo Open-Weights License. Hostad tjänst (MaaS) kräver separat avtal över en intäktsgräns','4× GB300 eller 8× B200, B300 eller GB200','Västlig flaggskeppsmodell för kod och agenter, släppt 1 dec 2026'],
  ['Kimi K3.1 Pro','Moonshot AI (Kina)','Checkpoint på cirka 1,56 TB i MXFP4','Egen licens med kommersiella villkor över en intäktsgräns','8× B300, 16× B200 eller 8× AMD MI355X','Leder flera publika benchmarks bland öppna modeller. Kräver en hel nod'],
  ['DeepSeek V4.1 Flash','DeepSeek (Kina)','Mellanstor, storlek verifieras','MIT','Mac Studio 512 GB','Lokal drift på arbetsstationer'],
  ['Qwen3.8-Flash-Next','Alibaba (Kina)','Mindre modell, storlek verifieras','Verifieras: Qwen3.8 finns under både Apache 2.0 och egen licens','Mac Studio eller största MacBook Pro','Bred lokal användning på arbetsstationer'],
@@ -339,7 +345,7 @@ calc();
 q('f').addEventListener('submit',e=>{
   e.preventDefault();
   const ok=q('fn').value.trim()&&/\S+@\S+\.\S+/.test(q('fe').value);
-  q('status').textContent=ok?'Tack. I skissen skickas inget, men så här ser bekräftelsen ut.':'Fyll i namn och en giltig e-postadress.';
+  q('status').textContent=ok?'Tack! Formuläret är inte i drift ännu, så inget har skickats. Det aktiveras inom kort.':'Fyll i namn och en giltig e-postadress.';
 });
 
 const s=q('flow'),fig=q('flowfig');
