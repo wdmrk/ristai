@@ -106,6 +106,9 @@ input[type=range]{width:100%;height:40px;accent-color:#111;margin:0}
 .res .wide b{color:var(--lime)}
 .meter{height:10px;background:#2a2a28;border-radius:2px;margin-top:8px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--lime)}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 40px;margin-top:8px}
+.faq>div{border-top:1px solid var(--line);padding-top:16px}
+.faq p{font-size:15px}
 .risk{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:4px 32px;margin-top:16px}
 .risk p{margin:0 0 12px;font-size:15px}
 form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
@@ -121,7 +124,7 @@ button:disabled{opacity:.6;cursor:wait}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font:13px "JetBrains Mono",monospace;color:var(--mut);border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
 .foot b{color:var(--ink)}
 @media(min-width:900px){nav{position:sticky;top:0}}
-@media(max-width:900px){.top,.two,.deb,.calc{grid-template-columns:minmax(0,1fr)}.cols,.phases{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:900px){.faq{grid-template-columns:minmax(0,1fr)}.top,.two,.deb,.calc{grid-template-columns:minmax(0,1fr)}.cols,.phases{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:1140px){.fig{min-height:620px}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font:400 12px "JetBrains Mono",monospace}.tl li{grid-template-columns:minmax(0,1fr) auto}.tl li>div{grid-column:1/-1}form{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:minmax(0,1fr)}.head .pill{display:none}}
 </style>
@@ -132,7 +135,7 @@ button:disabled{opacity:.6;cursor:wait}
 <nav><div class="in">
   <b>RIST</b>
   <div class="scroll">
-    <a href="#varfor">Varför</a><a href="#uppdrag">Vad är RIST</a><a href="#skillnad">Vad vi löser</a><a href="#hot">Hoten</a><a href="#plan">Plan</a><a href="#kalkyl">Kalkyl</a>
+    <a href="#varfor">Varför</a><a href="#uppdrag">Vad är RIST</a><a href="#skillnad">Vad vi löser</a><a href="#hot">Hoten</a><a href="#plan">Plan</a><a href="#kalkyl">Kalkyl</a><a href="#fragor">Frågor</a>
   </div>
   <a class="btn" href="#kontakt">Kontakta oss</a>
 </div></nav>
@@ -140,7 +143,7 @@ button:disabled{opacity:.6;cursor:wait}
 <main class="page">
 
 <header class="card">
-  <div class="head"><span class="eye">RIST · Nordisk AI-beredskap · Tillgång till frontier AI</span><span class="pill">01 / 08</span></div>
+  <div class="head"><span class="eye">RIST · Nordisk AI-beredskap · Tillgång till frontier AI</span><span class="pill">01 / 09</span></div>
   <div class="top">
     <h1>Norden behöver säkra tillgång till egna frontier AI-modeller</h1>
     <div class="lead"><p>Både USA och Kina går snabbt mot att begränsa tillgången till de mest kapabla AI-modellerna (frontier), och samtidigt reglera de öppna modellerna (open weight).</p><p style="margin:0">RIST säkrar lokal tillgång till frontier open weight AI för nordiska företag och myndigheter, oavsett vad som beslutas i omvärlden. RIST säkrar modeller, drift och kompetens i Norden, under nordisk lag, och driver lokal utveckling av frontier AI, innan portarna stängs.</p></div>
@@ -154,7 +157,7 @@ button:disabled{opacity:.6;cursor:wait}
 </header>
 
 <section class="card" id="varfor">
-  <div class="head"><span class="eye">Varför · Lärdomen från GPS</span><span class="pill">02 / 08</span></div>
+  <div class="head"><span class="eye">Varför · Lärdomen från GPS</span><span class="pill">02 / 09</span></div>
   <h2 class="q">Om den kommande superintelligensen kan ge ett avgörande geopolitiskt övertag, hur troligt är det att du får använda den?</h2>
   <div class="two">
     <p>Vi har sett det förut. Fram till maj 2000 försämrade USA medvetet den civila GPS-signalen till ungefär hundra meters precision. Den bästa kapaciteten var reserverad för militären. Europa svarade med att bygga Galileo.</p>
@@ -163,7 +166,7 @@ button:disabled{opacity:.6;cursor:wait}
 </section>
 
 <section class="card" id="uppdrag">
-  <div class="head"><span class="eye">Uppdrag · Tre syften</span><span class="pill">03 / 08</span></div>
+  <div class="head"><span class="eye">Uppdrag · Tre syften</span><span class="pill">03 / 09</span></div>
   <h2>Vad är RIST?</h2>
   <p>RIST säkerställer tillgång till lokal frontier AI för nordiska företag och myndigheter, oavsett vad som beslutas i omvärlden. Vi lagrar, driver och vidareutvecklar öppna modeller i Norden, under nordisk lag och med nordisk säkerhetsgranskning.</p>
   <div class="cols">
@@ -174,7 +177,7 @@ button:disabled{opacity:.6;cursor:wait}
 </section>
 
 <section class="card" id="skillnad">
-  <div class="head"><span class="eye">Landskapet · Vad RIST löser</span><span class="pill">04 / 08</span></div>
+  <div class="head"><span class="eye">Landskapet · Vad RIST löser</span><span class="pill">04 / 09</span></div>
   <h2>Norden bygger kapacitet. RIST säkrar tillgången till frontier.</h2>
   <p>Under 2026 har Norden fått suveräna moln, AI-fabriker och nordiska språkmodeller. Det är viktiga byggstenar, men de löser ett annat problem: var data och beräkningar finns. RIST fokuserar på vad som händer när de mest kapabla modellerna inte längre går att ladda ned, köpa eller använda från Norden.</p>
   <div class="scroll"><table class="stack">
@@ -186,10 +189,14 @@ button:disabled{opacity:.6;cursor:wait}
     <div><span class="tag">Frontier, inte bara språk</span><p style="margin:0">Vi bygger förmåga ovanpå de starkaste öppna modellerna med post-training och reinforcement learning, med sikte på RSI, i stället för mindre modeller för enskilda språk.</p></div>
     <div class="new"><span class="tag">Beredskap, inte bara strategi</span><p style="margin:0">Vi erbjuder beredskapsavtal med garanterad kapacitet och en oberoende granskning av öppna modeller, något myndigheter kan upphandla och lita på i kris.</p></div>
   </div>
+  <div class="not">
+    <h3>Kompetensen kan också försvinna</h3>
+    <p style="margin:0">Silo AI i Helsingfors, Europas största privata AI-labb och skaparen av de öppna nordiska modellerna Poro och Viking, köptes 2024 av amerikanska AMD för cirka 665 miljoner dollar. Teamet ingår i dag i AMD:s AI-grupp. RIST bygger kompetens som stannar under nordisk kontroll.</p>
+  </div>
 </section>
 
 <section class="card" id="hot">
-  <div class="head"><span class="eye">Hoten · Reglering och åtgärder 2026</span><span class="pill">05 / 08</span></div>
+  <div class="head"><span class="eye">Hoten · Reglering och åtgärder 2026</span><span class="pill">05 / 09</span></div>
   <h2>Båda supermakterna stramar åt samtidigt</h2>
   <p>Ingen lag som förbjuder öppna modeller har antagits. Men under 2026 har en rad förslag, order och åtgärder pekat åt samma håll, från både USA och Kina. Sammantaget riskerar Norden att hamna i en kniptång.</p>
   <ol class="tl" id="tl"></ol>
@@ -208,7 +215,7 @@ button:disabled{opacity:.6;cursor:wait}
 </section>
 
 <section class="card" id="plan">
-  <div class="head"><span class="eye">Plan · Tre faser</span><span class="pill">06 / 08</span></div>
+  <div class="head"><span class="eye">Plan · Tre faser</span><span class="pill">06 / 09</span></div>
   <h2>Säkra, bygga, leda</h2>
   <p>På kort sikt handlar det om att säkra det som redan finns. På lång sikt handlar det om att kunna skapa det själva.</p>
   <div class="phases" id="phases"></div>
@@ -223,7 +230,7 @@ button:disabled{opacity:.6;cursor:wait}
 </section>
 
 <section class="card" id="kalkyl">
-  <div class="head"><span class="eye">Kalkyl · Inferens i fas 1</span><span class="pill">07 / 08</span></div>
+  <div class="head"><span class="eye">Kalkyl · Inferens i fas 1</span><span class="pill">07 / 09</span></div>
   <h2>Vad det kräver</h2>
   <p>Lagring är billigt: hela modellreserven ryms på några petabyte (PB) för en kvarts miljon euro. Det dyra är beräkningskraft, människor och rätten att köra modellerna. Ändra reglagen för att se hur kapacitet och ekonomi hänger ihop.</p>
   <div class="calc">
@@ -262,8 +269,23 @@ button:disabled{opacity:.6;cursor:wait}
   </div>
 </section>
 
+<section class="card" id="fragor">
+  <div class="head"><span class="eye">Frågor och svar · För investerare och myndigheter</span><span class="pill">08 / 09</span></div>
+  <h2>Vanliga frågor</h2>
+  <div class="faq">
+    <div><h3>Varför inte använda Berget AI, evroc eller de stora molnen?</h3><p>De löser var data lagras och körs, och kör de modeller som finns tillgängliga i dag. RIST löser vad som händer när tillgången stryps: en reserv av frontier-klassens modeller, kompetensen att köra och vidareutveckla dem, och beredskapsavtal med garanterad kapacitet.</p></div>
+    <div><h3>Är det lagligt att lagra och köra modellerna?</h3><p>Ja, inom ramen för licenserna. De flesta öppna modeller får laddas ned, lagras och användas kommersiellt. Vissa, som Amazon Ergo och Kimi, har villkor för hostade tjänster eller över en intäktsgräns. RIST granskar varje licens, följer EU:s AI-förordning och är inte ett sätt att kringgå exportregler.</p></div>
+    <div><h3>Är kinesiska modeller säkra att använda?</h3><p>Inte utan granskning. När vikterna körs lokalt skickas ingen data till utvecklaren, till skillnad från deras appar och API:er. Men modellerna kan innehålla dold censur, oönskade beteenden eller svagheter. Därför granskar RIST dem innan de används i känsliga miljöer.</p></div>
+    <div><h3>Hur tjänar RIST pengar?</h3><p>Genom beredskapsavtal, där kunden betalar en årlig avgift för garanterad kapacitet, och genom API-användning per token, granskningstjänster och lokala installationer. Kalkylen ovan visar att inferens till marknadspris ger liten marginal. Beredskapsavtalen är kärnan.</p></div>
+    <div><h3>Vad händer om USA och Kina inte stramar åt?</h3><p>Då har Norden ändå fått en AI-tjänst under nordisk lag, säkerhetsgranskade modeller och ett eget labb. Beredskap fungerar som en försäkring: värdet ligger i att den finns när den behövs. Hittills pekar utvecklingen åt andra hållet.</p></div>
+    <div><h3>Kan Norden verkligen nå frontier?</h3><p>Inte genom att bygga lika stora kluster som de amerikanska labben. Men de bästa öppna modellerna ligger nära frontier, och med post-training, reinforcement learning och automatiserad AI-forskning ovanpå dem kan ett nordiskt labb bygga egen förmåga till en bråkdel av kostnaden.</p></div>
+    <div><h3>Varför Norden?</h3><p>Fossilfri och relativt billig el, kallt klimat och starka datacenter. Dessutom hög tillit mellan länderna och ett gemensamt säkerhetsperspektiv, nu när alla nordiska länder är med i Nato. Ett nordiskt initiativ kan röra sig snabbare än de stora EU-satsningarna.</p></div>
+    <div><h3>Vad behöver RIST nu?</h3><p>Kapital till fas 1, cirka 8 miljoner euro, och dialog med myndigheter om beredskapsavtal och granskning. Vi vill också tala med företag som vill bli pilotkunder och med utvecklare som vill bygga RIST.</p></div>
+  </div>
+</section>
+
 <section class="card" id="kontakt">
-  <div class="head"><span class="eye">Kontakt</span><span class="pill">08 / 08</span></div>
+  <div class="head"><span class="eye">Kontakt</span><span class="pill">09 / 09</span></div>
   <h2>Var med och bygg Nordens AI-beredskap</h2>
   <form id="f" novalidate>
     <div><label for="fn">Namn</label><input id="fn" autocomplete="name" required></div>
@@ -303,6 +325,7 @@ button:disabled{opacity:.6;cursor:wait}
     <li><a href="https://tech.eu/2026/11/10/denmark-backs-sovereign-ai-ambitions-with-eur67m-investment-in-gefion-operator-dcai/">DCAI och Gefion, tech.eu (nov 2026)</a></li>
     <li><a href="https://www.datacenterdynamics.com/en/news/nokia-nscale-skeleton-telia-and-verda-form-gigafactory-consortium/">AI Gigafactory Northern, DCD (nov 2026)</a></li>
     <li><a href="https://openeurollm.eu/blog/first-year-progress-and-next-steps">OpenEuroLLM, första året</a></li>
+    <li><a href="https://ir.amd.com/news-events/press-releases/detail/1210/amd-completes-acquisition-of-silo-ai">AMD slutför köpet av Silo AI, AMD (aug 2024)</a></li>
     <li><a href="https://arxiv.org/abs/2601.03034v2">NorwAI:s språkmodeller, teknisk rapport</a></li>
     <li><a href="https://regeringen.se/regeringens-politik/sveriges-ai-strategi/">Sveriges AI-strategi, regeringen</a></li>
     <li><a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HEB132">Nationell samordnare för svenska språkmodeller, dir. 2026:32</a></li>
