@@ -113,7 +113,9 @@ form label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:
 input,select{font:16px Inter,sans-serif;width:100%;padding:10px 12px;border-radius:4px;border:1px solid var(--mut);background:var(--card);color:var(--ink);min-height:44px}
 input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 form .full{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-#status{font-size:13px;color:var(--mut);margin:0}
+#status{font-size:14px;color:var(--ink);margin:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+button:disabled{opacity:.6;cursor:wait}
 .src-list{columns:2 22em;font-size:13px;color:var(--mut);padding-left:18px;margin:0}
 .src-list li{margin-bottom:6px;break-inside:avoid}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font:13px "JetBrains Mono",monospace;color:var(--mut);border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
@@ -256,7 +258,9 @@ form .full{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:cen
     <div><label for="fn">Namn</label><input id="fn" autocomplete="name" required></div>
     <div><label for="fe">E-post</label><input id="fe" type="email" autocomplete="email" required></div>
     <div><label for="fr">Jag är</label><select id="fr"><option>Investerare</option><option>Myndighet</option><option>Företag</option><option>Datacenter eller partner</option><option>Utvecklare</option></select></div>
-    <div class="full"><button class="btn" type="submit">Skicka</button><p id="status">Formuläret aktiveras inom kort.</p></div>
+    <input type="checkbox" id="fbot" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="full"><button class="btn" id="fb" type="submit">Skicka</button><p id="status" aria-live="polite"></p></div>
+    <p class="note full" style="margin:0">Vi använder dina uppgifter bara för att kontakta dig om RIST.</p>
   </form>
 </section>
 
@@ -342,10 +346,22 @@ const calc=()=>{
 ['n','tps','util','price'].forEach(id=>q(id).addEventListener('input',calc));
 calc();
 
-q('f').addEventListener('submit',e=>{
+const W3F_KEY='d9579eda-6efe-47a2-a29f-094c78e91d29';
+q('f').addEventListener('submit',async e=>{
   e.preventDefault();
-  const ok=q('fn').value.trim()&&/\S+@\S+\.\S+/.test(q('fe').value);
-  q('status').textContent=ok?'Tack! Formuläret är inte i drift ännu, så inget har skickats. Det aktiveras inom kort.':'Fyll i namn och en giltig e-postadress.';
+  const st=q('status'),btn=q('fb');
+  const name=q('fn').value.trim(),email=q('fe').value.trim(),role=q('fr').value;
+  if(!name||!/\S+@\S+\.\S+/.test(email)){st.textContent='Fyll i namn och en giltig e-postadress.';return;}
+  if(q('fbot').checked)return;
+  btn.disabled=true;st.textContent='Skickar …';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:W3F_KEY,subject:`ristai.se: ny kontakt (${role})`,from_name:'ristai.se',name,email,roll:role,botcheck:false})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.success){q('f').reset();st.textContent='Tack! Vi hör av oss.';}
+    else st.textContent='Något gick fel. Försök igen om en stund.';
+  }catch(err){st.textContent='Kunde inte skicka. Kontrollera anslutningen och försök igen.';}
+  btn.disabled=false;
 });
 
 const s=q('flow'),fig=q('flowfig');
