@@ -255,8 +255,8 @@ button:disabled{opacity:.6;cursor:wait}
   <div class="head"><span class="eye">Landskapet · Vad RIST löser</span><span class="pill">06 / 08</span></div>
   <h2>Norden bygger kapacitet. RIST säkrar tillgången till frontier.</h2>
   <p>Under 2026 har Norden fått suveräna moln, AI-fabriker och nordiska språkmodeller. Det är viktiga byggstenar, men de löser ett annat problem: var data och beräkningar finns. RIST fokuserar på vad som händer när de mest kapabla modellerna inte längre går att ladda ned, köpa eller använda från Norden.</p>
-  <div class="fig pos" id="posfig" role="img" aria-label="Positioneringskarta. Vågrät axel: från utländsk till nordisk kontroll. Lodrät axel: från tillgång i dag till tillgång även i kris. Globala moln ligger till vänster och lågt. Berget AI, evroc, Telenor, AI-fabriker och nordiska språkmodeller ligger till höger men lågt eller i mitten. RIST ligger ensam uppe till höger."><svg id="pos"></svg></div>
-  <p class="note" style="margin-top:8px">Förenklad positionering. RIST:s bedömning utifrån aktörernas egna, offentliga beskrivningar per december 2026.</p>
+  <div class="fig pos" id="posfig" role="img" aria-label="Positioneringskarta. Vågrät axel: från utländsk till nordisk kontroll. Lodrät axel: säkerhet och motståndskraft. Hugging Face, OpenRouter och de globala molnen ligger till vänster och lågt. Berget AI, evroc, Telenor, AI-fabriker och nordiska språkmodeller ligger till höger men under mittlinjen. RIST ligger ensam uppe till höger."><svg id="pos"></svg></div>
+  <p class="note" style="margin-top:8px">Säkerhet och motståndskraft väger samman tre saker: oberoende granskning av modellerna, lagring av vikter som tål att tillgången stryps, och oberoende av utländska leverantörer. Förenklad positionering, RIST:s bedömning utifrån aktörernas egna, offentliga beskrivningar per december 2026.</p>
 
   <h3 style="margin-top:28px">Skillnaden mot ett suveränt API</h3>
   <p>Suveräna API:er som Berget AI kör öppna modeller i Sverige och säljer åtkomst per token. Det är bra och delvis samma teknik som RIST använder. Men uppdraget är ett annat.</p>
@@ -395,27 +395,29 @@ const cmp=[
 q('cmp').innerHTML=cmp.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="us2">${r[2]}</td></tr>`).join('');
 
 const pts=[
- ['Globala API och moln','Globala moln',.13,.28,'start'],
- ['Suveräna moln: evroc, Telenor','evroc, Telenor',.78,.12,'end'],
+ ['Hugging Face (modelldistribution)','Hugging Face',.09,.23,'start'],
+ ['OpenRouter, AWS, Azure','OpenRouter',.15,.34,'start'],
+ ['AI-fabriker: Sferical, Gefion, Mimer','AI-fabriker',.72,.12,'end'],
  ['Berget AI','Berget AI',.88,.24,'end'],
- ['AI-fabriker: Sferical, Gefion, Mimer','AI-fabriker',.74,.35,'end'],
- ['Nordiska språkmodeller','Språkmodeller',.66,.45,'end']
+ ['Suveräna moln: evroc, Telenor','evroc, Telenor',.80,.40,'end'],
+ ['Nordiska språkmodeller','Språkmodeller',.64,.47,'end']
 ];
 const ps=q('pos'),pf=q('posfig');
 const drawPos=()=>{
   const W=pf.clientWidth,H=pf.clientHeight;if(!W||!H)return;
-  const L=16,R=16,Tp=34,B=40,pw=W-L-R,ph=H-Tp-B,nar=W<560;
+  const L=40,R=16,Tp=16,B=36,pw=W-L-R,ph=H-Tp-B,nar=W<560;
   const X=v=>L+v*pw,Y=v=>Tp+(1-v)*ph;
   let o=`<rect x="${X(.5)}" y="${Tp}" width="${pw/2}" height="${ph/2}" class="gapq"/>`;
   o+=`<line x1="${L}" y1="${Y(.5)}" x2="${W-R}" y2="${Y(.5)}" class="ax2"/><line x1="${X(.5)}" y1="${Tp}" x2="${X(.5)}" y2="${H-B}" class="ax2"/>`;
   o+=`<rect x="${L}" y="${Tp}" width="${pw}" height="${ph}" class="ax"/>`;
-  o+=T(X(.5)+10,Tp+20,'Luckan RIST fyller','gq');
-  o+=T(L+8,Tp-12,'↑ Tillgång även i kris','m')+T(L+8,H-B+28,'← Utländsk kontroll','m')+T(W-R-8,H-B+28,'Nordisk kontroll →','m','end');
-  o+=T(L+8,H-B-10,'Tillgång i dag','m');
+  o+=T(X(.5)+10,Tp+20,nar?'Luckan':'Luckan RIST fyller','gq');
+  const yl=L-14,yc=Tp+ph/2;
+  o+=`<text x="${yl}" y="${yc}" text-anchor="middle" class="m" transform="rotate(-90 ${yl} ${yc})">Säkerhet och motståndskraft →</text>`;
+  o+=T(L,H-B+20,nar?'← Utländsk':'← Utländsk kontroll','m')+T(W-R,H-B+20,nar?'Nordisk →':'Nordisk kontroll →','m','end');
   pts.forEach(p=>{const x=X(p[2]),y=Y(p[3]),a=p[4];o+=`<circle cx="${x}" cy="${y}" r="7" class="pd"/>`+T(a==='end'?x-14:x+14,y+5,nar?p[1]:p[0],'pl',a);});
   const rx=X(.86),ry=Y(.84);
   o+=`<circle cx="${rx}" cy="${ry}" r="16" class="rd"/>`+T(rx-26,ry+6,'RIST','pr','end');
-  o+=T(rx-26,ry+24,nar?'reserv · beredskap · labb':'reserv, beredskap, granskning, labb','pl','end');
+  o+=T(rx-26,ry+24,nar?'granskning · reserv · labb':'granskning, reserv, beredskap, labb','pl','end');
   ps.innerHTML=o;
 };
 const ro2=new ResizeObserver(drawPos);ro2.observe(pf);
