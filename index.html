@@ -285,7 +285,7 @@ button:disabled{opacity:.6;cursor:wait}
   <h2>Norden bygger kapacitet. RIST säkrar tillgången till frontier.</h2>
   <p>Under 2026 har Norden fått suveräna moln, API:er för öppna modeller, AI-fabriker och nordiska språkmodeller. De gör tillgången nordisk i dag. RIST säkrar att den håller i morgon, när nya släpp eller nedladdningar stryps, och bygger förmågan att utveckla modellerna själva.</p>
   <div class="scroll"><div class="fig pos" id="posfig" role="img" aria-label="Positioneringskarta. Vågrätt: från utländsk till nordisk kontroll. Lodrätt: från att köra andras modeller till att utveckla egna frontier-modeller. Uppe till vänster: amerikanska och kinesiska labb. Nere till vänster: Hugging Face och OpenRouter. Nere till höger: Berget AI, suveräna moln och AI-fabriker. Uppe till höger: nordiska språkmodeller och RIST som mål för fas 2."><svg id="pos"></svg></div></div>
-  <p class="note" style="margin-top:8px">Lodrätt visar hur kapabla modeller aktören utvecklar själv: vidareförmedlar andras modeller (0), kör andras modeller (0,1), tillhandahåller infrastruktur för andras utveckling (0,25), förtränar egna mindre modeller (0,6), vidareutvecklar frontier-modeller med post-training (0,8) och förtränar egna frontier-modeller (1). Vågrätt: ägarens jurisdiktion och om utländsk lag kan nå datan. RIST är markerat som mål för fas 2. RIST:s bedömning utifrån aktörernas egna, offentliga beskrivningar per december 2026.</p>
+  <p class="note" style="margin-top:8px">Lodrätt visar hur kapabla modeller aktören utvecklar själv: vidareförmedlar andras modeller (0), kör andras modeller (0,1), tillhandahåller infrastruktur för andras utveckling (0,25), utvecklar egna mindre modeller (0,6), vidareutvecklar frontier-modeller med post-training (0,8) och förtränar egna frontier-modeller (1). Vågrätt: ägarens jurisdiktion och om utländsk lag kan nå datan. RIST är markerat som mål för fas 2. RIST:s bedömning utifrån aktörernas egna, offentliga beskrivningar per december 2026.</p>
   <details class="how"><summary>Så har vi placerat aktörerna</summary>
   <div class="scroll"><table class="stack crit">
     <thead><tr><th>Aktör</th><th>Kontroll</th><th>Egen utveckling</th></tr></thead>
@@ -445,8 +445,8 @@ const cmp=[
 q('cmp').innerHTML=cmp.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="us2">${r[2]}</td></tr>`).join('');
 
 // Kontroll (x): Kina 0, USA 0,25 (allierad men utländsk lag), nordiskt/EU men via amerikansk plattform 0,75, Norden 1.
-// Egen utveckling (y), efter kapabilitet: 0 vidareförmedlar, 0,1 kör andras, 0,25 infrastruktur, 0,6 förtränar mindre, 0,8 vidareutvecklar frontier, 1 förtränar frontier.
-const LV={0:'Vidareförmedlar andras modeller',.1:'Kör andras modeller',.25:'Infrastruktur för andras utveckling',.6:'Förtränar egna mindre modeller',.8:'Vidareutvecklar frontier-modeller med post-training',1:'Förtränar egna frontier-modeller'};
+// Egen utveckling (y), efter kapabilitet: 0 vidareförmedlar, 0,1 kör andras, 0,25 infrastruktur, 0,6 utvecklar mindre, 0,8 vidareutvecklar frontier, 1 förtränar frontier.
+const LV={0:'Vidareförmedlar andras modeller',.1:'Kör andras modeller',.25:'Infrastruktur för andras utveckling',.6:'Utvecklar egna mindre modeller',.8:'Vidareutvecklar frontier-modeller med post-training',1:'Förtränar egna frontier-modeller'};
 const CT={0:'Kina',.25:'USA',.75:'Norden/EU, via amerikansk plattform',1:'Norden'};
 const act=[
  {l:['Amerikanska labb','OpenAI, Anthropic,','Google, Amazon'],t:'Amerikanska frontier-labb och moln (OpenAI, Anthropic, Google, Amazon)',x:.25,y:1,side:'r'},
