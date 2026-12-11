@@ -259,7 +259,7 @@ button:disabled{opacity:.6;cursor:wait}
   <p class="note" style="margin-top:8px">Säkerhet och motståndskraft väger samman tre saker: oberoende granskning av modellerna, lagring av vikter som tål att tillgången stryps, och oberoende av utländska leverantörer. Förenklad positionering, RIST:s bedömning utifrån aktörernas egna, offentliga beskrivningar per december 2026.</p>
 
   <h3 style="margin-top:28px">Skillnaden mot ett suveränt API</h3>
-  <p>Suveräna API:er som Berget AI kör öppna modeller i Sverige och säljer åtkomst per token. Det är bra och delvis samma teknik som RIST använder. Men uppdraget är ett annat.</p>
+  <p>Suveräna API:er som Berget AI kör ledande öppna modeller i Sverige, även frontier-modeller, och säljer åtkomst via API. Det är bra och delvis samma teknik som RIST använder. Men uppdraget är ett annat.</p>
   <div class="scroll"><table class="stack cmp">
     <thead><tr><th></th><th>Suveränt API i dag, t.ex. Berget AI</th><th>RIST</th></tr></thead>
     <tbody id="cmp"></tbody>
@@ -377,7 +377,7 @@ const models=[
 q('models').innerHTML=models.map(m=>`<tr>${m.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
 
 const land=[
- ['Suveräna moln och API','Berget AI, evroc, Telenor AI Factory','Driftar AI och öppna modeller med data i Norden och EU, för företag och offentlig sektor','Frontier-klassens öppna modeller som kräver hela noder, och en reserv som håller när tillgången utifrån stryps'],
+ ['Suveräna moln och API','Berget AI, evroc, Telenor AI Factory','Driftar ledande öppna modeller, även frontier-modeller, med data i Norden och EU','En reserv som håller när tillgången utifrån stryps, granskning av modellerna och egen vidareutveckling'],
  ['Beräkningskraft och AI-fabriker','Sferical One (1 152 GPU:er), Gefion (1 528 GPU:er), Mimer, LUMI, AI Gigafactory Northern','GPU-kapacitet för forskning, industri och offentlig sektor','RIST är inget datacenterbolag. Vi säkrar modellerna, programvaran och kompetensen som gör kapaciteten användbar'],
  ['Nordiska språkmodeller','OpenEuroLLM, NorwAI, KBLab','Öppna modeller för nordiska och europeiska språk','Frontier-förmåga ovanpå de starkaste öppna modellerna, med sikte på RSI under nordisk kontroll'],
  ['Staten','Sveriges AI-strategi (feb 2026), nationell samordnare för svenska språkmodeller (maj 2026)','Strategi, samordning och svenska språkmodeller','Operativ beredskap: beredskapsavtal och oberoende granskning av öppna modeller']
@@ -385,12 +385,12 @@ const land=[
 q('land').innerHTML=land.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
 
 const cmp=[
- ['Grundidé','Kör populära öppna modeller i Sverige och säljer åtkomst per token','Säkrar att frontier AI finns tillgänglig i Norden även när tillgången utifrån stryps'],
- ['Modeller','Ett urval öppna modeller, till exempel Llama, Mistral och Gemma','Även de största öppna modellerna som kräver hela noder, som Kimi K3.1 Pro och Amazon Ergo'],
+ ['Grundidé','Kör ledande öppna modeller i Sverige och säljer åtkomst via API','Säkrar att frontier AI finns tillgänglig i Norden även när tillgången utifrån stryps'],
+ ['Modeller','Ledande öppna modeller, även frontier-modeller som Kimi K3.1 Pro, med nya modeller inom några dagar efter släpp','Samma klass av öppna modeller, plus egna vidareutvecklade modeller från RIST:s labb'],
  ['Om nya släpp eller nedladdningar stryps','Kan fortsätta köra de modeller som redan finns lokalt','Bred reserv av vikter, konfigurationer och inferensprogramvara, i tre länder och offline'],
- ['Kapacitet i kris','Inte uttalat fokus','Beredskapsavtal med garanterad kapacitet för samhällsviktiga funktioner'],
- ['Säkerhetsgranskning','Inte uttalat fokus','Oberoende granskning av vikterna innan de används i känsliga miljöer'],
- ['Utveckling','Drift av befintliga modeller','Eget frontier-labb: post-training, reinforcement learning och sikte på RSI']
+ ['Garanterad kapacitet','Reserverade GPU:er med garanterad kapacitet och avtalad tillgänglighet, som kommersiell tjänst','Beredskapsavtal med garanterad kapacitet för samhällsviktiga funktioner, även i kris'],
+ ['Säkerhetsgranskning','Säkerhet i den egna driften, ingen uttalad granskning av modellernas beteende','Oberoende granskning av vikterna innan de används i känsliga miljöer'],
+ ['Utveckling','Driftar andras modeller','Eget labb: post-training och reinforcement learning på öppna frontier-modeller, med sikte på RSI']
 ];
 q('cmp').innerHTML=cmp.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="us2">${r[2]}</td></tr>`).join('');
 
