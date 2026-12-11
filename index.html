@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RIST · Nordisk tillgång till frontier AI</title>
-<meta name="description" content="RIST säkrar lokal tillgång till frontier open weight AI för nordiska företag och myndigheter: modellreserv, nordiskt API, eget frontier-labb och AI-beredskap under nordisk lag.">
+<title>RIST · Nordisk AI-beredskap</title>
+<meta name="description" content="RIST är Nordens beredskapslager för AI: en reserv av de mest kapabla öppna modellerna, oberoende granskning, garanterad kapacitet i kris och ett eget labb som vidareutvecklar modellerna, under nordisk lag.">
 <link rel="canonical" href="https://ristai.se/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ristai.se/">
 <meta property="og:locale" content="sv_SE">
-<meta property="og:title" content="RIST · Norden behöver säkra tillgång till egna frontier AI-modeller">
-<meta property="og:description" content="USA och Kina begränsar tillgången till de mest kapabla AI-modellerna. RIST säkrar modeller, drift och kompetens i Norden, under nordisk lag.">
+<meta property="og:title" content="RIST · Norden behöver säkrad tillgång till frontier AI och förmågan att utveckla den själv">
+<meta property="og:description" content="USA och Kina begränsar tillgången till de mest kapabla AI-modellerna. RIST säkrar reserv, granskning och kapacitet i kris i Norden, och bygger ett eget labb.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE work: en analysrapport från en hedgefond, tät, daterad och sakligt kantig
@@ -109,7 +109,31 @@ input[type=range]{width:100%;height:40px;accent-color:#111;margin:0}
 .meter{height:10px;background:#2a2a28;border-radius:2px;margin-top:8px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--lime)}
 .fig.pos{min-height:400px;background:var(--card)}
-.fig .gapq{fill:#d4f04a;opacity:.22}.fig .ax{fill:none;stroke:var(--ink);stroke-width:1}.fig .ax2{stroke:var(--line);stroke-dasharray:4 4}
+.fig.pos{min-width:680px;min-height:500px}
+.fig .axl{stroke:var(--mut);stroke-width:1.5}.fig .ahd{fill:var(--mut)}.fig .axt{font:600 13px "JetBrains Mono",monospace;fill:var(--mut);stroke:var(--card)}
+.fig .rg2{fill:#d4f04a;stroke:#111;stroke-width:2;stroke-dasharray:4 3}
+.cv{margin-top:14px;border:1px solid var(--line);border-radius:8px;padding:16px 20px;background:var(--card)}
+.cvh,.cvr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;align-items:center}
+.cvh{padding-bottom:6px;border-bottom:1px solid var(--line)}
+.cvs{display:flex;justify-content:space-between;font:12px "JetBrains Mono",monospace;color:var(--mut);margin:0 -8px}
+.cvr{padding:9px 0;border-bottom:1px solid var(--line)}
+.cvl{font-size:14px}
+.cvt{position:relative;height:22px;margin:0 8px}
+.cvg{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.cvc{position:absolute;top:10px;height:2px;background:var(--mut)}
+.cvb,.cvr2{position:absolute;border-radius:50%;cursor:default}
+.cvb{top:2px;width:18px;height:18px;margin-left:-9px}
+.cvr2{top:5px;width:12px;height:12px;margin-left:-6px}
+.cvb{background:#fff;border:2px solid var(--mut)}
+.cvr2{background:#d4f04a;border:2px dashed #111}
+.cvk{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:12px;font:13px "JetBrains Mono",monospace;color:var(--mut)}
+.cvk span{display:flex;align-items:center;gap:8px}.cvk .k{position:static;margin:0;display:inline-block;flex:none}
+@media(max-width:600px){.cvh,.cvr{grid-template-columns:minmax(0,1fr)}.cvh>span{display:none}.cvr{gap:6px}}
+.how{margin-top:12px}.how summary{cursor:pointer;font:600 13px "JetBrains Mono",monospace;padding:10px 0;min-height:44px}
+.crit td:nth-child(n+2){white-space:nowrap}.crit tr.rr td{background:#f8fbe6;font-weight:600}.fig .pb{font-weight:600}
+.fig .hit{fill:transparent}.fig .pt{cursor:default}.fig .pt:hover .pd{stroke-width:3}
+
+.fig .ax{fill:none;stroke:var(--ink);stroke-width:1}.fig .ax2{stroke:var(--line);stroke-dasharray:4 4}
 .fig .gq{font-weight:600;stroke:none}.fig .pl{font:13px Inter,sans-serif;fill:var(--ink)}.fig .pr{font:800 20px "Inter Tight",sans-serif}
 .fig .pd{fill:var(--card);stroke:var(--ink);stroke-width:2}.fig .rd{fill:#d4f04a;stroke:#111;stroke-width:2}
 .cmp td.us2{background:#f8fbe6;font-weight:600}
@@ -155,25 +179,25 @@ button:disabled{opacity:.6;cursor:wait}
 <header class="card">
   <div class="head"><span class="eye">RIST · Nordisk AI-beredskap · Tillgång till frontier AI</span><span class="pill">01 / 08</span></div>
   <div class="top">
-    <h1>Norden behöver säkra tillgång till egna frontier AI-modeller</h1>
-    <div class="lead"><p>Både USA och Kina går snabbt mot att begränsa tillgången till de mest kapabla AI-modellerna (frontier), och samtidigt reglera de öppna modellerna (open weight).</p><p style="margin:0">RIST säkrar lokal tillgång till frontier open weight AI för nordiska företag och myndigheter, oavsett vad som beslutas i omvärlden. RIST säkrar modeller, drift och kompetens i Norden, under nordisk lag, och driver lokal utveckling av frontier AI, innan portarna stängs.</p></div>
+    <h1>Norden behöver säkrad tillgång till frontier AI och förmågan att utveckla den själv</h1>
+    <div class="lead"><p>Både USA och Kina går snabbt mot att begränsa tillgången till de mest kapabla AI-modellerna (frontier), och samtidigt reglera de öppna modellerna (open weight).</p><p style="margin:0">RIST bygger Nordens beredskapslager för AI: en reserv av de mest kapabla öppna modellerna, oberoende granskning och garanterad kapacitet i kris, under nordisk lag. Ovanpå det bygger vi ett eget labb som vidareutvecklar modellerna, innan portarna stängs.</p></div>
   </div>
   <div class="fig" id="flowfig" role="img" aria-label="Flödesschema: breda flöden av AI från USA och Kina stramas åt av nya regler till smala ledningar. RIST-lagret i Norden håller tillgången till nordiska företag och myndigheter även om flödet stryps."><svg id="flow"></svg></div>
   <div class="facts">
     <div><strong>9 dec 2026</strong><span>TRACE Act läggs fram i USA: identitetskontroll för nedladdning av öppna modeller</span></div>
     <div><strong>16 okt 2026</strong><span>Kina föreslår exportkontroll på 23 AI-teknologier, bland dem stora modeller</span></div>
-    <div><strong>≈ 8 M€</strong><span>Fas 1: modellreserv och nordiskt API på 12 månader</span></div>
+    <div><strong>≈ 8 M€</strong><span>Fas 1: modellreserv, granskning och beredskapskapacitet på 12 månader</span></div>
   </div>
 </header>
 
 <section class="card" id="uppdrag">
   <div class="head"><span class="eye">Uppdrag · Tre syften</span><span class="pill">02 / 08</span></div>
   <h2>Vad är RIST?</h2>
-  <p>RIST säkerställer tillgång till lokal frontier AI för nordiska företag och myndigheter, oavsett vad som beslutas i omvärlden. Vi lagrar, driver och vidareutvecklar öppna modeller i Norden, under nordisk lag och med nordisk säkerhetsgranskning.</p>
+  <p>RIST är Nordens beredskapslager för AI. Vi säkrar att nordiska företag och myndigheter har tillgång till frontier AI även när tillgången utifrån stryps, och bygger förmågan att utveckla den själva, under nordisk lag och med nordisk säkerhetsgranskning.</p>
   <div class="cols">
-    <div><span class="tag">Syfte 1 · Tillgång</span><h3>Nordisk modellreserv och API</h3><p>Akut säkra lokal tillgång till öppna modeller: vikter, konfigurationer, tokenizers och inferensprogramvara, speglade i tre länder och offline. Ovanpå det ett nordiskt API, en lokal motsvarighet till OpenRouter, så att företag kan byta modell utan att byta leverantörsland.</p></div>
-    <div><span class="tag">Syfte 2 · Förmåga</span><h3>Eget frontier-labb</h3><p>Med både stängda frontiermodeller, så länge de finns tillgängliga, och open weight-modeller själva driva frontier-utvecklingen: post-training, reinforcement learning, distillation och automated AI research, med målet att bygga förmåga till självförbättrande forskningsloopar (RSI) under nordisk kontroll.</p></div>
-    <div class="new"><span class="tag">Syfte 3 · Beredskap och tillit</span><h3>AI som del av totalförsvaret</h3><p>Ett beredskapslager för AI, på samma sätt som vi lagrar läkemedel och drivmedel. Garanterad kapacitet för samhällsviktiga funktioner i kris, och en oberoende nordisk granskning av öppna modeller: bakdörrar, dataläckage, censur och säkerhet. Det ger myndigheter något de kan lita på och upphandla.</p></div>
+    <div class="new"><span class="tag">Syfte 1 · Beredskap</span><h3>Reserv, granskning och kriskapacitet</h3><p>Ett beredskapslager för AI, på samma sätt som vi lagrar läkemedel och drivmedel. Vi säkrar vikter, konfigurationer och inferensprogramvara för de mest kapabla öppna modellerna, i tre länder och offline. Vi granskar modellerna oberoende för bakdörrar, censur och dataläckor, och garanterar kapacitet för samhällsviktiga funktioner genom beredskapsavtal.</p></div>
+    <div><span class="tag">Syfte 2 · Förmåga</span><h3>Eget frontier-labb</h3><p>Med både stängda frontiermodeller, så länge de finns tillgängliga, och open weight-modeller själva driva frontier-utvecklingen: post-training, reinforcement learning, distillation och automated AI research. Från fas 2 blir det egna nordiska frontier-modeller byggda på öppna vikter, öppet redovisade. Målet är förmåga till självförbättrande forskningsloopar (RSI) under nordisk kontroll.</p></div>
+    <div><span class="tag">Syfte 3 · Tillgång</span><h3>Granskade modeller via API</h3><p>Kunderna når modellerna via ett nordiskt API och lokala installationer. API:t är leveranskanalen för reserven och labbet, så att företag och myndigheter kan byta modell utan att byta leverantörsland.</p></div>
   </div>
 </section>
 
@@ -212,7 +236,7 @@ button:disabled{opacity:.6;cursor:wait}
 </section>
 
 <section class="card" id="kalkyl">
-  <div class="head"><span class="eye">Kalkyl · Inferens i fas 1</span><span class="pill">05 / 08</span></div>
+  <div class="head"><span class="eye">Kalkyl · Kapacitet i fas 1</span><span class="pill">05 / 08</span></div>
   <h2>Vad det kräver</h2>
   <p>Lagring är billigt: hela modellreserven ryms på några petabyte (PB) för en kvarts miljon euro. Det dyra är beräkningskraft, människor och rätten att köra modellerna. Ändra reglagen för att se hur kapacitet och ekonomi hänger ihop.</p>
   <div class="calc">
@@ -248,18 +272,28 @@ button:disabled{opacity:.6;cursor:wait}
     <p><b>Exportregler.</b> Amerikanska vikter kan i framtiden omfattas av exportkontroll. RIST ska vara fullt regelefterlevande, inte ett sätt att kringgå regler.</p>
     <p><b>Talang.</b> Frontierlabben betalar löner Norden inte kan matcha. Mission, suveränitet och livskvalitet måste väga upp.</p>
     <p><b>Efterfrågan i fredstid.</b> Stängda modeller är ofta bättre och billigare. Därför bygger affären på beredskapslogik, inte på att slå dem på pris.</p>
+    <p><b>Konkurrens.</b> Suveräna API:er som Berget och evroc kan lägga till egna reserver. RIST:s skydd är beredskapsuppdraget, granskningens oberoende och labbets skala, som kräver kapital och offentliga partner.</p>
   </div>
 </section>
 
 <section class="card" id="skillnad">
   <div class="head"><span class="eye">Landskapet · Vad RIST löser</span><span class="pill">06 / 08</span></div>
   <h2>Norden bygger kapacitet. RIST säkrar tillgången till frontier.</h2>
-  <p>Under 2026 har Norden fått suveräna moln, AI-fabriker och nordiska språkmodeller. Det är viktiga byggstenar, men de löser ett annat problem: var data och beräkningar finns. RIST fokuserar på vad som händer när de mest kapabla modellerna inte längre går att ladda ned, köpa eller använda från Norden.</p>
-  <div class="fig pos" id="posfig" role="img" aria-label="Positioneringskarta. Vågrät axel: från utländsk till nordisk kontroll. Lodrät axel: säkerhet och motståndskraft. Hugging Face, OpenRouter och de globala molnen ligger till vänster och lågt. Berget AI, evroc, Telenor, AI-fabriker och nordiska språkmodeller ligger till höger men under mittlinjen. RIST ligger ensam uppe till höger."><svg id="pos"></svg></div>
-  <p class="note" style="margin-top:8px">Säkerhet och motståndskraft väger samman tre saker: oberoende granskning av modellerna, lagring av vikter som tål att tillgången stryps, och oberoende av utländska leverantörer. Förenklad positionering, RIST:s bedömning utifrån aktörernas egna, offentliga beskrivningar per december 2026.</p>
+  <p>Under 2026 har Norden fått suveräna moln, API:er för öppna modeller, AI-fabriker och nordiska språkmodeller. De gör tillgången nordisk i dag. RIST säkrar att den håller i morgon, när nya släpp eller nedladdningar stryps, och bygger förmågan att utveckla modellerna själva.</p>
+  <div class="scroll"><div class="fig pos" id="posfig" role="img" aria-label="Positioneringskarta. Vågrätt: från utländsk till nordisk kontroll. Lodrätt: från att köra andras modeller till att utveckla egna frontier-modeller. Uppe till vänster: amerikanska och kinesiska labb. Nere till vänster: Hugging Face och OpenRouter. Nere till höger: Berget AI, suveräna moln och AI-fabriker. Uppe till höger: nordiska språkmodeller och RIST som mål för fas 2."><svg id="pos"></svg></div></div>
+  <p class="note" style="margin-top:8px">Lodrätt visar hur kapabla modeller aktören utvecklar själv: vidareförmedlar andras modeller (0), kör andras modeller (0,1), tillhandahåller infrastruktur för andras utveckling (0,25), förtränar egna mindre modeller (0,6), vidareutvecklar frontier-modeller med post-training (0,8) och förtränar egna frontier-modeller (1). Vågrätt: ägarens jurisdiktion och om utländsk lag kan nå datan. RIST är markerat som mål för fas 2. RIST:s bedömning utifrån aktörernas egna, offentliga beskrivningar per december 2026.</p>
+  <details class="how"><summary>Så har vi placerat aktörerna</summary>
+  <div class="scroll"><table class="stack crit">
+    <thead><tr><th>Aktör</th><th>Kontroll</th><th>Egen utveckling</th></tr></thead>
+    <tbody id="crit"></tbody>
+  </table></div>
+  </details>
 
   <h3 style="margin-top:28px">Skillnaden mot ett suveränt API</h3>
-  <p>Suveräna API:er som Berget AI kör ledande öppna modeller i Sverige, även frontier-modeller, och säljer åtkomst via API. Det är bra och delvis samma teknik som RIST använder. Men uppdraget är ett annat.</p>
+  <p>Suveräna API:er som Berget AI kör ledande öppna modeller i Sverige, även frontier-modeller, och säljer åtkomst via API. Det är bra och delvis samma teknik som RIST använder. Men uppdraget är ett annat: ett suveränt API optimerar för pris, bredd och snabbhet i vardagen, RIST för reserv, granskning och kapacitet när tillgången stryps.</p>
+  <div class="cv" id="cv" aria-label="Strategikanvas som jämför Berget AI och RIST på åtta faktorer"></div>
+  <p class="note" style="margin-top:6px">Låg, medel och hög är RIST:s bedömning. Bergets nivåer bygger på Bergets egen sajt per december 2026. RIST visas som mål. Håll muspekaren över en punkt för motiveringen.</p>
+  <h3 style="margin-top:24px">Detaljer</h3>
   <div class="scroll"><table class="stack cmp">
     <thead><tr><th></th><th>Suveränt API i dag, t.ex. Berget AI</th><th>RIST</th></tr></thead>
     <tbody id="cmp"></tbody>
@@ -280,12 +314,13 @@ button:disabled{opacity:.6;cursor:wait}
   <div class="head"><span class="eye">Frågor och svar · För investerare och myndigheter</span><span class="pill">07 / 08</span></div>
   <h2>Vanliga frågor</h2>
   <div class="faq">
-    <div><h3>Varför inte använda Berget AI, evroc eller de stora molnen?</h3><p>De löser var data lagras och körs, och kör de modeller som finns tillgängliga i dag. RIST löser vad som händer när tillgången stryps: en reserv av frontier-klassens modeller, kompetensen att köra och vidareutveckla dem, och beredskapsavtal med garanterad kapacitet.</p></div>
+    <div><h3>Varför inte använda Berget AI eller evroc?</h3><p>De gör tillgången nordisk i dag och kör redan ledande öppna modeller. RIST gör något annat: säkrar att tillgången håller när nya släpp eller nedladdningar stryps, granskar modellerna oberoende och garanterar kapacitet i kris genom beredskapsavtal. Det är ett beredskapsuppdrag som inte lönar sig för en kommersiell aktör i fredstid.</p></div>
+    <div><h3>Räcker det inte med AWS eller Azure i Sverige?</h3><p>Datan ligger då i Sverige, men bolagen lyder under amerikansk lag, som CLOUD Act och amerikanska exportregler. Lokal drift är inte samma sak som nordisk kontroll.</p></div>
     <div><h3>Är det lagligt att lagra och köra modellerna?</h3><p>Ja, inom ramen för licenserna. De flesta öppna modeller får laddas ned, lagras och användas kommersiellt. Vissa, som Amazon Ergo och Kimi, har villkor för hostade tjänster eller över en intäktsgräns. RIST granskar varje licens, följer EU:s AI-förordning och är inte ett sätt att kringgå exportregler.</p></div>
     <div><h3>Är kinesiska modeller säkra att använda?</h3><p>Inte utan granskning. När vikterna körs lokalt skickas ingen data till utvecklaren, till skillnad från deras appar och API:er. Men modellerna kan innehålla dold censur, oönskade beteenden eller svagheter. Därför granskar RIST dem innan de används i känsliga miljöer.</p></div>
     <div><h3>Hur tjänar RIST pengar?</h3><p>Genom beredskapsavtal, där kunden betalar en årlig avgift för garanterad kapacitet, och genom API-användning per token, granskningstjänster och lokala installationer. Kalkylen ovan visar att inferens till marknadspris ger liten marginal. Beredskapsavtalen är kärnan.</p></div>
-    <div><h3>Vad händer om USA och Kina inte stramar åt?</h3><p>Då har Norden ändå fått en AI-tjänst under nordisk lag, säkerhetsgranskade modeller och ett eget labb. Beredskap fungerar som en försäkring: värdet ligger i att den finns när den behövs. Hittills pekar utvecklingen åt andra hållet.</p></div>
-    <div><h3>Kan Norden verkligen nå frontier?</h3><p>Inte genom att bygga lika stora kluster som de amerikanska labben. Men de bästa öppna modellerna ligger nära frontier, och med post-training, reinforcement learning och automatiserad AI-forskning ovanpå dem kan ett nordiskt labb bygga egen förmåga till en bråkdel av kostnaden.</p></div>
+    <div><h3>Vad händer om USA och Kina inte stramar åt?</h3><p>Då har Norden ändå fått säkerhetsgranskade modeller, en AI-tjänst under nordisk lag och ett eget labb. Beredskap fungerar som en försäkring: värdet ligger i att den finns när den behövs. Hittills pekar utvecklingen åt andra hållet.</p></div>
+    <div><h3>Kan Norden verkligen nå frontier?</h3><p>Inte genom att bygga lika stora kluster som de amerikanska labben. Men de bästa öppna modellerna ligger nära frontier, och med post-training, reinforcement learning och automatiserad AI-forskning ovanpå dem kan ett nordiskt labb bygga egen förmåga till en bråkdel av kostnaden. Så byggs RIST:s egna modeller: på öppna frontier-vikter, öppet redovisat, från fas 2.</p></div>
     <div><h3>Varför Norden?</h3><p>Fossilfri och relativt billig el, kallt klimat och starka datacenter. Dessutom hög tillit mellan länderna och ett gemensamt säkerhetsperspektiv, nu när alla nordiska länder är med i Nato. Ett nordiskt initiativ kan röra sig snabbare än de stora EU-satsningarna.</p></div>
     <div><h3>Vad behöver RIST nu?</h3><p>Kapital till fas 1, cirka 8 miljoner euro, och dialog med myndigheter om beredskapsavtal och granskning. Vi vill också tala med företag som vill bli pilotkunder och med utvecklare som vill bygga RIST.</p></div>
   </div>
@@ -361,9 +396,9 @@ const events=[
 q('tl').innerHTML=events.map(e=>`<li><time>${e[0]}</time><span class="rg ${e[2]}">${e[1]}</span><div><p>${e[3]}</p><span class="src">Källa: ${e[4]}</span></div></li>`).join('');
 
 const phases=[
- ['Fas 1 · 0–12 månader','Säkra det som finns','≈ 8 M€',['Modellreserv: cirka 3 petabyte (PB) råkapacitet i tre nordiska länder plus offlinekopia (≈ 0,2 M€)','Egen källkodsspegel och byggkedja för vLLM, SGLang, llama.cpp och Ollama, utan beroende av Hugging Face eller GitHub','Nordiskt API på 8 noder med 8× B300 (≈ 3,9 M€) plus nät och säkerhet (≈ 0,8 M€)','Team på 15 personer, licens- och säkerhetsgranskning, drift (≈ 3,1 M€ per år)']],
- ['Fas 2 · 1–2 år','Bygga förmåga','≈ 85 M€',['RIST Lab med cirka 1 000 GPU:er, eget eller genom avtal med Sferical eller en EuroHPC AI-fabrik (≈ 55 M€, 1,5–2 MW)','Post-training, reinforcement learning, distillation och automated AI research med stängda och öppna modeller','Egna nordiska modeller för språk, industri och försvar','API:t byggs ut till cirka 32 noder','Team på cirka 60 forskare och ingenjörer (≈ 12 M€ per år)']],
- ['Fas 3 · 2–5 år','Suverän frontier','1,5–3 md€',['Nordiskt konsortium av stater, industri och EU:s satsning på AI-gigafabriker','20 000 GPU:er eller fler och 50–100 MW, med Nordens billiga, fossilfria el som fördel','Förmåga till självförbättrande forskningsloopar (RSI) under nordisk kontroll och säkerhetsregim','Realistisk ambition: en snabb följare med egen förmåga, inte en budtävling med de största amerikanska klustren']]
+ ['Fas 1 · 0–12 månader','Säkra det som finns','≈ 8 M€',['Modellreserv: cirka 3 petabyte (PB) råkapacitet i tre nordiska länder plus offlinekopia (≈ 0,2 M€)','Egen källkodsspegel och byggkedja för vLLM, SGLang, llama.cpp och Ollama, utan beroende av Hugging Face eller GitHub','Granskning av de första modellerna och de första beredskapsavtalen med pilotkunder','Beredskapskapacitet och API på 8 noder med 8× B300 (≈ 3,9 M€) plus nät och säkerhet (≈ 0,8 M€)','Anpassning av mindre modeller med lätt finjustering för pilotkunder','Team på 15 personer, licens- och säkerhetsgranskning, drift (≈ 3,1 M€ per år)']],
+ ['Fas 2 · 1–2 år','Bygga förmåga','≈ 85 M€',['RIST Lab med cirka 1 000 GPU:er, eget eller genom avtal med Sferical eller en EuroHPC AI-fabrik (≈ 55 M€, 1,5–2 MW)','Post-training, reinforcement learning, distillation och automated AI research på öppna frontier-modeller, med stängda modeller som verktyg så länge de finns tillgängliga','Första egna RIST-modellerna efter 18–24 månader: nordiska frontier-varianter och mindre destillerade modeller, öppet redovisade','Beredskapskapaciteten byggs ut till cirka 32 noder','Team på cirka 60 forskare och ingenjörer (≈ 12 M€ per år)']],
+ ['Fas 3 · 2–5 år','Suverän frontier','1,5–3 md€',['Nordiskt konsortium av stater, industri och EU:s satsning på AI-gigafabriker','Fortsatt förträning på nordiska data och storskalig automatiserad AI-forskning','20 000 GPU:er eller fler och 50–100 MW, med Nordens billiga, fossilfria el som fördel','Förmåga till självförbättrande forskningsloopar (RSI) under nordisk kontroll och säkerhetsregim','Realistisk ambition: en snabb följare med egen förmåga, inte en budtävling med de största amerikanska klustren']]
 ];
 q('phases').innerHTML=phases.map(p=>`<div class="ph"><span class="tag">${p[0]}</span><h3>${p[1]}</h3><span class="amt">${p[2]}</span><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
@@ -394,32 +429,57 @@ const cmp=[
 ];
 q('cmp').innerHTML=cmp.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="us2">${r[2]}</td></tr>`).join('');
 
-const pts=[
- ['Hugging Face (modelldistribution)','Hugging Face',.09,.23,'start'],
- ['OpenRouter, AWS, Azure','OpenRouter',.15,.34,'start'],
- ['AI-fabriker: Sferical, Gefion, Mimer','AI-fabriker',.72,.12,'end'],
- ['Berget AI','Berget AI',.88,.24,'end'],
- ['Suveräna moln: evroc, Telenor','evroc, Telenor',.80,.40,'end'],
- ['Nordiska språkmodeller','Språkmodeller',.64,.47,'end']
+// Kontroll (x): Kina 0, USA 0,25 (allierad men utländsk lag), nordiskt/EU men via amerikansk plattform 0,75, Norden 1.
+// Egen utveckling (y), efter kapabilitet: 0 vidareförmedlar, 0,1 kör andras, 0,25 infrastruktur, 0,6 förtränar mindre, 0,8 vidareutvecklar frontier, 1 förtränar frontier.
+const LV={0:'Vidareförmedlar andras modeller',.1:'Kör andras modeller',.25:'Infrastruktur för andras utveckling',.6:'Förtränar egna mindre modeller',.8:'Vidareutvecklar frontier-modeller med post-training',1:'Förtränar egna frontier-modeller'};
+const CT={0:'Kina',.25:'USA',.75:'Norden/EU, via amerikansk plattform',1:'Norden'};
+const act=[
+ {l:['Amerikanska labb','OpenAI, Anthropic,','Google, Amazon'],t:'Amerikanska frontier-labb och moln (OpenAI, Anthropic, Google, Amazon)',x:.25,y:1,side:'r'},
+ {l:['Kinesiska labb','DeepSeek, Kimi, Qwen'],t:'Kinesiska open weight-labb (DeepSeek, Moonshot, Alibaba, Z.ai)',x:0,y:1,side:'b'},
+ {l:['Hugging Face'],t:'Hugging Face',x:.25,y:.1,side:'r'},
+ {l:['OpenRouter'],t:'OpenRouter',x:.25,y:0,side:'r'},
+ {l:['Nordiska','språkmodeller'],t:'Nordiska språkmodeller (OpenEuroLLM, NorwAI, KBLab)',x:.75,y:.6,side:'l'},
+ {l:['Suveräna moln och AI-fabriker','evroc, Telenor, Sferical, Gefion'],t:'Suveräna moln och AI-fabriker (evroc, Telenor, Sferical, Gefion, Mimer)',x:1,y:.25,side:'l'},
+ {l:['Berget AI'],t:'Berget AI',x:1,y:.1,side:'l'}
 ];
+const RIST_={t:'RIST (mål fas 2)',x:1,y:.8};
+q('crit').innerHTML=[...act,RIST_].map(a=>`<tr${a===RIST_?' class="rr"':''}><td>${a.t}</td><td>${CT[a.x]}</td><td>${LV[a.y]}</td></tr>`).join('');
 const ps=q('pos'),pf=q('posfig');
 const drawPos=()=>{
   const W=pf.clientWidth,H=pf.clientHeight;if(!W||!H)return;
-  const L=40,R=16,Tp=16,B=36,pw=W-L-R,ph=H-Tp-B,nar=W<560;
-  const X=v=>L+v*pw,Y=v=>Tp+(1-v)*ph;
-  let o=`<rect x="${X(.5)}" y="${Tp}" width="${pw/2}" height="${ph/2}" class="gapq"/>`;
-  o+=`<line x1="${L}" y1="${Y(.5)}" x2="${W-R}" y2="${Y(.5)}" class="ax2"/><line x1="${X(.5)}" y1="${Tp}" x2="${X(.5)}" y2="${H-B}" class="ax2"/>`;
-  o+=`<rect x="${L}" y="${Tp}" width="${pw}" height="${ph}" class="ax"/>`;
-  o+=T(X(.5)+10,Tp+20,nar?'Luckan':'Luckan RIST fyller','gq');
-  const yl=L-14,yc=Tp+ph/2;
-  o+=`<text x="${yl}" y="${yc}" text-anchor="middle" class="m" transform="rotate(-90 ${yl} ${yc})">Säkerhet och motståndskraft →</text>`;
-  o+=T(L,H-B+20,nar?'← Utländsk':'← Utländsk kontroll','m')+T(W-R,H-B+20,nar?'Nordisk →':'Nordisk kontroll →','m','end');
-  pts.forEach(p=>{const x=X(p[2]),y=Y(p[3]),a=p[4];o+=`<circle cx="${x}" cy="${y}" r="7" class="pd"/>`+T(a==='end'?x-14:x+14,y+5,nar?p[1]:p[0],'pl',a);});
-  const rx=X(.86),ry=Y(.84);
-  o+=`<circle cx="${rx}" cy="${ry}" r="16" class="rd"/>`+T(rx-26,ry+6,'RIST','pr','end');
-  o+=T(rx-26,ry+24,nar?'granskning · reserv · labb':'granskning, reserv, beredskap, labb','pl','end');
+  const L=20,R=20,Tp=34,B=34,pw=W-L-R,ph=H-Tp-B;
+  const X=v=>L+(v+.1)/1.2*pw,Y=v=>Tp+(1-(v+.08)/1.16)*ph,cx=X(.5),cy=Y(.5);
+  let o='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs>';
+  o+=`<line x1="${L}" y1="${cy}" x2="${W-R}" y2="${cy}" class="axl" marker-start="url(#ah)" marker-end="url(#ah)"/>`;
+  o+=`<line x1="${cx}" y1="${Tp}" x2="${cx}" y2="${H-B}" class="axl" marker-start="url(#ah)" marker-end="url(#ah)"/>`;
+  o+=T(cx,Tp-12,'Utvecklar egna frontier-modeller','axt','middle')+T(cx,H-B+24,'Kör andras modeller','axt','middle');
+  o+=T(L+4,cy+22,'Utländsk kontroll','axt')+T(W-R-4,cy+22,'Nordisk kontroll','axt','end');
+  act.forEach(p=>{const x=X(p.x),y=Y(p.y),n=p.l.length;
+    o+=`<g class="pt"><title>${p.t}: ${LV[p.y]}</title><circle cx="${x}" cy="${y}" r="14" class="hit"/><circle cx="${x}" cy="${y}" r="6" class="pd"/>`;
+    p.l.forEach((t,i)=>{let lx,ly,an;
+      if(p.side==='b'){lx=x-6;ly=y+24+i*16;an='start';}
+      else{an=p.side==='l'?'end':'start';lx=p.side==='l'?x-13:x+13;ly=y+4-(n-1)*8+i*16;}
+      o+=T(lx,ly,t,i?'pl':'pl pb',an);});
+    o+='</g>';});
+  const rx=X(1),ry=Y(.8);
+  o+=`<g class="pt"><title>RIST, mål för fas 2: vidareutvecklar öppna frontier-modeller med post-training och reinforcement learning</title><circle cx="${rx}" cy="${ry}" r="18" class="hit"/><circle cx="${rx}" cy="${ry}" r="11" class="rg2"/>`+T(rx-20,ry-2,'RIST','pr','end')+T(rx-20,ry+15,'mål fas 2','pl','end')+'</g>';
   ps.innerHTML=o;
 };
+// Strategikanvas: nivå 1 = låg, 2 = medel, 3 = hög
+const cvF=[
+ ['Lågt pris för användaren',3,'Abonnemang från 25 € i månaden',2,'Beredskap kostar mer än ren drift'],
+ ['Antal modeller',3,'Brett utbud av öppna modeller',2,'Fokus på ett urval som säkras och granskas'],
+ ['Nya modeller snabbt',3,'Lägger till nya modeller inom några dagar efter släpp',2,'Nya modeller granskas innan de släpps till känsliga miljöer'],
+ ['Data och drift i Norden',3,'Svenska datacenter, ingen CLOUD Act-exponering',3,'Drift i tre nordiska länder'],
+ ['Reserv om släpp eller nedladdningar stryps',1.5,'Kör de modeller som redan är i drift',3,'Reserv av vikter och programvara i tre länder och offline'],
+ ['Granskning av modellernas beteende',1,'Säkerhet i den egna driften, ingen uttalad granskning av modellerna',3,'Oberoende granskning av bakdörrar, censur och dataläckor'],
+ ['Garanterad kapacitet i kris',2,'Reserverade GPU:er med avtalad tillgänglighet, som kommersiell tjänst',3,'Beredskapsavtal för samhällsviktiga funktioner'],
+ ['Egen modellutveckling',1,'Driftar andras modeller',2.5,'Post-training och reinforcement learning i eget labb, från fas 2']
+];
+const pc=v=>((v-1)/2*100).toFixed(1)+'%';
+q('cv').innerHTML=`<div class="cvh"><span></span><div class="cvs"><span>Låg</span><span>Medel</span><span>Hög</span></div></div>`+
+ cvF.map(f=>{const lo=Math.min(f[1],f[3]),hi=Math.max(f[1],f[3]);return `<div class="cvr"><span class="cvl">${f[0]}</span><div class="cvt"><i class="cvg" style="left:0"></i><i class="cvg" style="left:50%"></i><i class="cvg" style="left:100%"></i><i class="cvc" style="left:${pc(lo)};width:calc(${pc(hi)} - ${pc(lo)})"></i><b class="cvb" style="left:${pc(f[1])}" title="Berget AI: ${f[2]}"></b><b class="cvr2" style="left:${pc(f[3])}" title="RIST (mål): ${f[4]}"></b></div></div>`;}).join('')+
+ `<div class="cvk"><span><b class="cvb k"></b>Berget AI, i drift</span><span><b class="cvr2 k"></b>RIST, mål</span></div>`;
 const ro2=new ResizeObserver(drawPos);ro2.observe(pf);
 
 const nf=(x,d=0)=>x.toLocaleString('sv-SE',{maximumFractionDigits:d,minimumFractionDigits:d});
@@ -480,7 +540,7 @@ const tank=t=>{
   return `<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="12" class="tk"/>`+
    T(cx,t.y+34,'RIST','tt','middle')+
    `<rect x="${t.x+10}" y="${top}" width="${t.w-20}" height="${lh}" rx="6" class="lv"/>`+
-   ['modellreserv','inferens','frontier-labb'].map((w,i)=>T(cx,top+lh/2-14+i*18,w,'lt','middle')).join('');
+   ['modellreserv','granskning','eget labb'].map((w,i)=>T(cx,top+lh/2-14+i*18,w,'lt','middle')).join('');
 };
 const draw=()=>{
   const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
