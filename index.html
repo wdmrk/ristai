@@ -221,7 +221,7 @@ button:disabled{opacity:.6;cursor:wait}
 <g clip-path="url(#vg-rev)">
 <path id="vg-gap" fill="url(#vg-hatch)" stroke="none"/>
 <path id="vg-trunk" d="M50,300 C170,294 320,276 420,196" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
-<path id="vg-up" d="M420,196 C458,162 520,98 560,22" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+<path id="vg-up" d="M420,196 C448,152 500,80 595,58" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
 <path id="vg-lo" d="M420,196 C436,186 460,177 500,171 S570,166 595,165" fill="none" stroke="#d8352a" stroke-width="3" stroke-linecap="round"/>
 </g>
 <g clip-path="url(#vg-rev2)">
@@ -238,7 +238,7 @@ button:disabled{opacity:.6;cursor:wait}
 <text class="vg-halo tw" y="61" text-anchor="end" style="font:500 13px var(--font-sans);fill:#111">självförbättrande AI (RSI)</text>
 <text class="vg-halo tw" y="78" text-anchor="end" style="font:12px var(--font-sans);fill:#666">mot AGI och vidare</text>
 </g>
-<g class="pop" data-x="560"><rect x="570" y="12" width="78" height="20" rx="3" fill="#111"/><text class="tw" x="609" y="26" text-anchor="middle" style="font:11px var(--font-mono);fill:#fff">USA + Kina</text></g>
+<g class="pop" data-x="590"><rect x="601" y="48" width="74" height="20" rx="3" fill="#111"/><text class="tw" x="638" y="62" text-anchor="middle" style="font:11px var(--font-mono);fill:#fff">USA + Kina</text></g>
 <g class="pop" data-x="590"><rect x="603" y="148" width="72" height="34" rx="3" fill="#d8352a"/><text class="tw" x="639" y="162" text-anchor="middle" style="font:11px var(--font-mono);fill:#fff">Resten av</text><text class="tw" x="639" y="176" text-anchor="middle" style="font:11px var(--font-mono);fill:#fff">världen</text></g>
 </g>
 <g id="vg-rpill" class="pop"><rect x="603" y="92" width="66" height="20" rx="3" fill="#d4f04a"/><text class="tw" x="636" y="106" text-anchor="middle" style="font:11px var(--font-mono);fill:#111">Med RIST</text></g>
@@ -679,9 +679,9 @@ function yAt(p,x){let a=0,b=p.getTotalLength();for(let i=0;i<32;i++){const m=(a+
 function xAtY(p,y){let a=0,b=p.getTotalLength();for(let i=0;i<32;i++){const m=(a+b)/2;if(p.getPointAtLength(m).y>y)a=m;else b=m}return p.getPointAtLength(b).x}
 function pts(p,n){const L=p.getTotalLength(),r=[];for(let i=0;i<=n;i++){const q=p.getPointAtLength(L*i/n);r.push([q.x,q.y])}return r}
 const U=pts(up,40),D=pts(lo,60),E=D[D.length-1];
-$('vg-gap').setAttribute('d','M'+U.map(q=>q.join(',')).join(' L')+' L'+E[0]+',22 L'+E[0]+','+E[1]+' L'+D.reverse().map(q=>q.join(',')).join(' L')+' Z');
+$('vg-gap').setAttribute('d','M'+U.map(q=>q.join(',')).join(' L')+' L'+D.reverse().map(q=>q.join(',')).join(' L')+' Z');
 // Titeln för övre grenen: högerställd strax till vänster om grenen
-const ux=xAtY(up,68)-14;[...$('vg-ulab').children].forEach(t=>t.setAttribute('x',ux));
+const ux=xAtY(up,86)-12;[...$('vg-ulab').children].forEach(t=>t.setAttribute('x',ux));
 // Linjär tidsskala fram till I dag (12 dec 2026); framtiden till höger är schematisk
 const T0=2022.4,TD=2026.95,tx2x=t=>50+(t-T0)*370/(TD-T0);
 [2023,2024,2025,2026].forEach(yr=>{const x=tx2x(yr);$('vg-yt').insertAdjacentHTML('beforeend','<line x1="'+x+'" y1="340" x2="'+x+'" y2="345" stroke="#c2c2c2"/><text x="'+x+'" y="356" text-anchor="middle" style="font:10px var(--font-mono);fill:#999">'+yr+'</text>')});
@@ -699,13 +699,13 @@ MS.forEach(([d,yr,nm,pos,red])=>{const x=tx2x(d),y=yAt(tr,x);
 function prep(g,base){let d=base;g.querySelectorAll('text.tw').forEach(t=>{const s=t.textContent;t.textContent='';[...s].forEach(ch=>{const ts=document.createElementNS(NS,'tspan');ts.textContent=ch===' '?'\u00a0':ch;ts.style.transitionDelay=d+'ms';d+=SPD;t.appendChild(ts)})})}
 const gs=[...root.querySelectorAll('#vg-fl [data-x]')],rp=$('vg-rpill');
 gs.forEach(g=>prep(g,g.classList.contains('pop')?160:0));prep(rp,160);
-// Tidslinje i jämn takt: hela kurvan från vänster till höger, sedan RIST-linjen i samma takt
-const X0=50,XT=420,X1=610,V=614/7000,DUR=(X1-X0)/V,TR=DUR+(X1-XT)/V;let raf,t0,follow=true;
+// Tidslinje i jämn takt: hela kurvan från vänster till höger; RIST-linjen startar strax innan den är klar, i samma takt
+const X0=50,XT=420,X1=610,V=614/7000,DUR=(X1-X0)/V,TS=DUR-1200,TR=TS+(X1-XT)/V;let raf,t0,follow=true;
 function setX(x){$('vg-revr').setAttribute('width',x);const c=$('vg-cur');c.setAttribute('x1',x);c.setAttribute('x2',x);gs.forEach(g=>g.classList.toggle('on',x>=+g.dataset.x));
  if(follow&&sc.scrollWidth>sc.clientWidth+4)sc.scrollLeft=x/680*sc.scrollWidth-sc.clientWidth*.6}
 function setR(x){$('vg-revr2').setAttribute('width',Math.max(0,x-XT));rp.classList.toggle('on',x>=590)}
 function frame(ts){if(!t0)t0=ts;const t=ts-t0;let x,r=XT;
- x=Math.min(X1,X0+V*t);if(t>DUR)r=Math.min(X1,XT+V*(t-DUR));
+ x=Math.min(X1,X0+V*t);if(t>TS)r=Math.min(X1,XT+V*(t-TS));
  setX(x);setR(r);$('vg-cur').setAttribute('opacity',t<DUR?.22:0);if(t<TR)raf=requestAnimationFrame(frame)}
 function reset(){cancelAnimationFrame(raf);root.classList.add('reset');setX(X0);setR(XT);root.getBoundingClientRect();root.classList.remove('reset')}
 function play(){reset();t0=null;follow=true;
