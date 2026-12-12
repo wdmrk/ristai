@@ -222,10 +222,10 @@ button:disabled{opacity:.6;cursor:wait}
 <path id="vg-gap" fill="url(#vg-hatch)" stroke="none"/>
 <path id="vg-trunk" d="M50,300 C170,294 320,276 420,196" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
 <path id="vg-up" d="M420,196 C458,162 520,98 560,22" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
-<path id="vg-lo" d="M420,196 C438,186 466,176 515,170 S608,164 650,163" fill="none" stroke="#d8352a" stroke-width="3" stroke-linecap="round"/>
+<path id="vg-lo" d="M420,196 C436,186 460,177 500,171 S570,166 595,165" fill="none" stroke="#d8352a" stroke-width="3" stroke-linecap="round"/>
 </g>
 <g clip-path="url(#vg-rev2)">
-<path id="vg-rist" d="M420,196 C462,164 555,114 650,94" fill="none" stroke="#7a9a00" stroke-width="3" stroke-dasharray="7 5"/>
+<path id="vg-rist" d="M420,196 C455,166 530,120 595,102" fill="none" stroke="#7a9a00" stroke-width="3" stroke-dasharray="7 5"/>
 </g>
 <g clip-path="url(#vg-rev)">
 <g id="vg-ms"></g>
@@ -238,10 +238,10 @@ button:disabled{opacity:.6;cursor:wait}
 <text class="vg-halo tw" y="61" text-anchor="end" style="font:500 13px var(--font-sans);fill:#111">självförbättrande AI (RSI)</text>
 <text class="vg-halo tw" y="78" text-anchor="end" style="font:12px var(--font-sans);fill:#666">mot AGI och vidare</text>
 </g>
-<g class="pop" data-x="560"><rect x="572" y="24" width="78" height="20" rx="3" fill="#111"/><text class="tw" x="611" y="38" text-anchor="middle" style="font:11px var(--font-mono);fill:#fff">USA + Kina</text></g>
-<g class="pop" data-x="640"><rect x="526" y="178" width="124" height="20" rx="3" fill="#d8352a"/><text class="tw" x="588" y="192" text-anchor="middle" style="font:11px var(--font-mono);fill:#fff">Resten av världen</text></g>
+<g class="pop" data-x="560"><rect x="570" y="12" width="78" height="20" rx="3" fill="#111"/><text class="tw" x="609" y="26" text-anchor="middle" style="font:11px var(--font-mono);fill:#fff">USA + Kina</text></g>
+<g class="pop" data-x="590"><rect x="603" y="148" width="72" height="34" rx="3" fill="#d8352a"/><text class="tw" x="639" y="162" text-anchor="middle" style="font:11px var(--font-mono);fill:#fff">Resten av</text><text class="tw" x="639" y="176" text-anchor="middle" style="font:11px var(--font-mono);fill:#fff">världen</text></g>
 </g>
-<g id="vg-rpill" class="pop"><rect x="566" y="66" width="84" height="20" rx="3" fill="#d4f04a"/><text class="tw" x="608" y="80" text-anchor="middle" style="font:11px var(--font-mono);fill:#111">Med RIST</text></g>
+<g id="vg-rpill" class="pop"><rect x="603" y="92" width="66" height="20" rx="3" fill="#d4f04a"/><text class="tw" x="636" y="106" text-anchor="middle" style="font:11px var(--font-mono);fill:#111">Med RIST</text></g>
 <line id="vg-cur" x1="50" y1="14" x2="50" y2="340" stroke="#111" stroke-width="1" opacity="0"/>
 </svg>
 </div>
@@ -679,7 +679,7 @@ function yAt(p,x){let a=0,b=p.getTotalLength();for(let i=0;i<32;i++){const m=(a+
 function xAtY(p,y){let a=0,b=p.getTotalLength();for(let i=0;i<32;i++){const m=(a+b)/2;if(p.getPointAtLength(m).y>y)a=m;else b=m}return p.getPointAtLength(b).x}
 function pts(p,n){const L=p.getTotalLength(),r=[];for(let i=0;i<=n;i++){const q=p.getPointAtLength(L*i/n);r.push([q.x,q.y])}return r}
 const U=pts(up,40),D=pts(lo,60),E=D[D.length-1];
-$('vg-gap').setAttribute('d','M'+U.map(q=>q.join(',')).join(' L')+' L650,22 L650,'+E[1]+' L'+D.reverse().map(q=>q.join(',')).join(' L')+' Z');
+$('vg-gap').setAttribute('d','M'+U.map(q=>q.join(',')).join(' L')+' L'+E[0]+',22 L'+E[0]+','+E[1]+' L'+D.reverse().map(q=>q.join(',')).join(' L')+' Z');
 // Titeln för övre grenen: högerställd strax till vänster om grenen
 const ux=xAtY(up,68)-14;[...$('vg-ulab').children].forEach(t=>t.setAttribute('x',ux));
 // Linjär tidsskala fram till I dag (12 dec 2026); framtiden till höger är schematisk
@@ -692,7 +692,7 @@ MS.forEach(([d,yr,nm,pos,red])=>{const x=tx2x(d),y=yAt(tr,x);
  let tx=x,ty=y-25,an='middle';if(pos==='ul'){tx=x-8;ty=y-24;an='end'}if(pos==='br'){tx=x+9;ty=y+20;an='start'}
  $('vg-fl').insertAdjacentHTML('beforeend','<g class="rv" data-x="'+x+'"><text class="vg-halo tw" x="'+tx+'" y="'+ty+'" text-anchor="'+an+'" style="font:10px var(--font-mono);fill:'+(red?'#a3271e':'#666')+'">'+yr+'</text><text class="vg-halo tw" x="'+tx+'" y="'+(ty+13)+'" text-anchor="'+an+'" style="font:500 11px var(--font-sans);fill:'+(red?'#a3271e':'#111')+'">'+nm+'</text></g>')});
 // Hinder på den röda grenen, med streck ner till texten
-[[466,'KYC och registrering',250],[502,'Exportkontroll',230]].forEach(([x,t,ty])=>{const y=yAt(lo,x);
+[[452,'KYC och registrering',272],[482,'Exportkontroll',252]].forEach(([x,t,ty])=>{const y=yAt(lo,x);
  $('vg-mk').insertAdjacentHTML('beforeend','<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="#d8352a" stroke="#fff" stroke-width="2"/>');
  $('vg-fl').insertAdjacentHTML('beforeend','<g class="rv" data-x="'+x+'"><line x1="'+x+'" y1="'+(y+7)+'" x2="'+x+'" y2="'+(ty-13)+'" stroke="#d8352a" stroke-width="1"/><text class="tw" x="'+x+'" y="'+ty+'" style="font:11px var(--font-mono);fill:#a3271e">'+t+'</text></g>')});
 // Skrivmaskin: varje tecken blir ett eget tspan som tonas in i tur och ordning
@@ -700,10 +700,10 @@ function prep(g,base){let d=base;g.querySelectorAll('text.tw').forEach(t=>{const
 const gs=[...root.querySelectorAll('#vg-fl [data-x]')],rp=$('vg-rpill');
 gs.forEach(g=>prep(g,g.classList.contains('pop')?160:0));prep(rp,160);
 // Tidslinje i jämn takt: hela kurvan från vänster till höger, sedan RIST-linjen i samma takt
-const X0=50,XT=420,X1=664,DUR=7000,V=(X1-X0)/DUR,TR=DUR+(X1-XT)/V;let raf,t0,follow=true;
+const X0=50,XT=420,X1=610,V=614/7000,DUR=(X1-X0)/V,TR=DUR+(X1-XT)/V;let raf,t0,follow=true;
 function setX(x){$('vg-revr').setAttribute('width',x);const c=$('vg-cur');c.setAttribute('x1',x);c.setAttribute('x2',x);gs.forEach(g=>g.classList.toggle('on',x>=+g.dataset.x));
  if(follow&&sc.scrollWidth>sc.clientWidth+4)sc.scrollLeft=x/680*sc.scrollWidth-sc.clientWidth*.6}
-function setR(x){$('vg-revr2').setAttribute('width',Math.max(0,x-XT));rp.classList.toggle('on',x>=640)}
+function setR(x){$('vg-revr2').setAttribute('width',Math.max(0,x-XT));rp.classList.toggle('on',x>=590)}
 function frame(ts){if(!t0)t0=ts;const t=ts-t0;let x,r=XT;
  x=Math.min(X1,X0+V*t);if(t>DUR)r=Math.min(X1,XT+V*(t-DUR));
  setX(x);setR(r);$('vg-cur').setAttribute('opacity',t<DUR?.22:0);if(t<TR)raf=requestAnimationFrame(frame)}
