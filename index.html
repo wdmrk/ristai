@@ -184,6 +184,19 @@ button:disabled{opacity:.6;cursor:wait}
 @media(max-width:900px){.faq{grid-template-columns:minmax(0,1fr)}.top,.two,.deb,.calc{grid-template-columns:minmax(0,1fr)}.cols,.phases{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:1140px){.fig{min-height:620px}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font:400 12px "JetBrains Mono",monospace}.tl li{grid-template-columns:minmax(0,1fr) auto}.tl li>div{grid-column:1/-1}form{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:minmax(0,1fr)}.head .pill{display:none}}
+.modell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px;margin-top:8px}
+.fakta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:14px 0 12px;font-size:15px}
+.fakta dt{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding-top:3px}
+.fakta dd{margin:0}
+.demo{border:1px solid var(--line);border-radius:8px;padding:20px;background:var(--fig)}
+.demo p{font-size:15px}
+.kryss{display:flex;gap:10px;align-items:center;font-size:15px;margin:12px 0}
+.kryss input{width:20px;height:20px;flex:none;accent-color:#111}
+.nyckel{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.nyckel code{font:13px "JetBrains Mono",monospace;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 12px;overflow-wrap:anywhere;flex:1 1 260px}
+#dr label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-top:14px}
+#dr pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px;font:12px/1.5 "JetBrains Mono",monospace;max-height:340px}
+@media(max-width:900px){.modell{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -192,7 +205,7 @@ button:disabled{opacity:.6;cursor:wait}
 <nav><div class="in">
   <b>RIST</b>
   <div class="scroll">
-    <a href="#uppdrag">Vad är RIST</a><a href="#hot">Hoten</a><a href="#plan">Plan</a><a href="#kalkyl">Kalkyl</a><a href="#skillnad">Vad vi löser</a><a href="#fragor">Frågor</a>
+    <a href="#uppdrag">Vad är RIST</a><a href="#modeller">Våra modeller</a><a href="#hot">Hoten</a><a href="#plan">Plan</a><a href="#kalkyl">Kalkyl</a><a href="#skillnad">Vad vi löser</a><a href="#fragor">Frågor</a>
   </div>
   <a class="btn" href="#kontakt">Kontakta oss</a>
 </div></nav>
@@ -251,7 +264,7 @@ button:disabled{opacity:.6;cursor:wait}
 </div>
 
 <header class="card">
-  <div class="head"><span class="eye">RIST · Nordisk AI-beredskap · Tillgång till frontier AI</span><span class="pill">01 / 08</span></div>
+  <div class="head"><span class="eye">RIST · Nordisk AI-beredskap · Tillgång till frontier AI</span><span class="pill">01 / 09</span></div>
   <div class="top">
     <h1>Norden behöver säkrad tillgång till frontier AI</h1>
     <div class="lead"><p>Både USA och Kina går snabbt mot att begränsa tillgången till de mest kapabla AI-modellerna (frontier), och samtidigt reglera de öppna modellerna (open weight).</p><p style="margin:0">RIST säkrar lokal tillgång till frontier open weight AI för nordiska företag och myndigheter, oavsett vad som beslutas i omvärlden. RIST säkrar modeller, drift och kompetens i Norden, under nordisk lag, och driver lokal utveckling av frontier AI, innan portarna stängs.</p></div>
@@ -265,7 +278,7 @@ button:disabled{opacity:.6;cursor:wait}
 </header>
 
 <section class="card" id="uppdrag">
-  <div class="head"><span class="eye">Uppdrag · Tre syften</span><span class="pill">02 / 08</span></div>
+  <div class="head"><span class="eye">Uppdrag · Tre syften</span><span class="pill">02 / 09</span></div>
   <h2>Vad är RIST?</h2>
   <p>RIST säkerställer tillgång till lokal frontier AI för nordiska företag och myndigheter, oavsett vad som beslutas i omvärlden. Vi lagrar, driver och vidareutvecklar öppna modeller i Norden, under nordisk lag och med nordisk säkerhetsgranskning.</p>
   <p class="status"><span class="al">Status</span> RIST drivs av Incirrata AB och är i uppstartsfas. Vi söker nu finansiering och partner för fas 1.</p>
@@ -276,8 +289,44 @@ button:disabled{opacity:.6;cursor:wait}
   </div>
 </section>
 
+<section class="card" id="modeller">
+  <div class="head"><span class="eye">Våra modeller</span><span class="pill">03 / 09</span></div>
+  <h2>Våra modeller</h2>
+  <p>RIST vidareutvecklar öppna modeller och kör dem bakom ett eget API, api.ristai.se.</p>
+  <div class="modell">
+    <div>
+      <h3>Rist Hugin1</h3>
+      <dl class="fakta">
+        <dt>Grund</dt><dd>GLM-5.3-Flash med öppna vikter, vidareutvecklad med LoRA på anonymiserad svensk data från 2021 till 2026.</dd>
+        <dt>I API:t</dt><dd><code>rist/hugin-1</code></dd>
+      </dl>
+      <p class="note">Hugin1 ger inga investeringsråd. Varje svar är en bedömning och ingen investeringsrekommendation enligt EU:s marknadsmissbruksförordning (MAR).</p>
+    </div>
+    <div class="demo">
+      <h3>Prova med en demonyckel</h3>
+      <p>Nyckeln fungerar mot api.ristai.se med modellen <code>rist/hugin-1</code> i 14 dagar och för användning upp till 5 USD.</p>
+      <label class="kryss"><input type="checkbox" id="dv"> Jag godkänner villkoren nedan.</label>
+      <input type="text" id="dw" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" id="db" type="button">Skapa demonyckel</button>
+      <p id="ds" class="note" aria-live="polite"></p>
+      <div id="dr" hidden>
+        <label for="dk">Din demonyckel</label>
+        <div class="nyckel"><code id="dk"></code><button class="btn" type="button" id="dc">Kopiera</button></div>
+        <p class="note" id="dg"></p>
+        <label for="dx">Exempel i Python med ett påhittat underlag</label>
+        <pre><code id="dx"></code></pre>
+      </div>
+      <details class="how"><summary>Villkor och personuppgifter</summary><div class="priv">
+        <p>Demonyckeln är till för att prova tekniken. Dela den inte. Vi kan stänga av en nyckel som missbrukas.</p>
+        <p>Vi sparar inte din IP-adress i klartext, bara ett hashvärde som begränsar antalet nycklar och som tas bort nästa dygn. Frågor och svar som skickas med nyckeln sparas inte hos RIST, bara antal token och kostnad per nyckel. Anropen behandlas i nuläget av vår leverantör för modelldrift utanför EU.</p>
+        <p>Personuppgiftsansvarig är Incirrata AB, se kontaktavsnittet nedan.</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
 <section class="card" id="hot">
-  <div class="head"><span class="eye">Hoten · Reglering och åtgärder 2026</span><span class="pill">03 / 08</span></div>
+  <div class="head"><span class="eye">Hoten · Reglering och åtgärder 2026</span><span class="pill">04 / 09</span></div>
   <h2>Båda supermakterna stramar åt samtidigt</h2>
   <p>Ingen lag som förbjuder öppna modeller har antagits. Men under 2026 har en rad förslag, order och åtgärder pekat åt samma håll, från både USA och Kina. Sammantaget riskerar Norden att hamna i en kniptång.</p>
   <ol class="tl" id="tl"></ol>
@@ -294,7 +343,7 @@ button:disabled{opacity:.6;cursor:wait}
 </section>
 
 <section class="card" id="plan">
-  <div class="head"><span class="eye">Plan · Tre faser</span><span class="pill">04 / 08</span></div>
+  <div class="head"><span class="eye">Plan · Tre faser</span><span class="pill">05 / 09</span></div>
   <h2>Säkra, bygga, leda</h2>
   <p>På kort sikt handlar det om att säkra det som redan finns. På lång sikt handlar det om att kunna skapa det själva.</p>
   <div class="phases" id="phases"></div>
@@ -308,7 +357,7 @@ button:disabled{opacity:.6;cursor:wait}
 </section>
 
 <section class="card" id="kalkyl">
-  <div class="head"><span class="eye">Kalkyl · Kapacitet i fas 1</span><span class="pill">05 / 08</span></div>
+  <div class="head"><span class="eye">Kalkyl · Kapacitet i fas 1</span><span class="pill">06 / 09</span></div>
   <h2>Vad det kräver</h2>
   <p>Lagring är billigt: hela modellreserven ryms på några petabyte (PB) för en kvarts miljon euro. Det dyra är beräkningskraft, människor och rätten att köra modellerna. Ändra reglagen för att se hur kapacitet och ekonomi hänger ihop.</p>
   <div class="calc">
@@ -348,7 +397,7 @@ button:disabled{opacity:.6;cursor:wait}
 </section>
 
 <section class="card" id="skillnad">
-  <div class="head"><span class="eye">Landskapet · Vad RIST löser</span><span class="pill">06 / 08</span></div>
+  <div class="head"><span class="eye">Landskapet · Vad RIST löser</span><span class="pill">07 / 09</span></div>
   <h2>Norden bygger kapacitet. RIST säkrar tillgången till frontier.</h2>
   <p>Under 2026 har Norden fått suveräna moln, API:er för öppna modeller, AI-fabriker och nordiska språkmodeller. De gör tillgången nordisk i dag. RIST säkrar att den håller i morgon, när nya släpp eller nedladdningar stryps, och bygger förmågan att utveckla modellerna själva.</p>
   <div class="scroll"><div class="fig pos" id="posfig" role="img" aria-label="Positioneringskarta. Vågrätt: från utländsk till nordisk kontroll. Lodrätt: från att köra andras modeller till att utveckla egna frontier-modeller. Uppe till vänster: amerikanska och kinesiska labb. Nere till vänster: Hugging Face och OpenRouter. Nere till höger: Berget AI, suveräna moln och AI-fabriker. Uppe till höger: nordiska språkmodeller och RIST som mål för fas 2."><svg id="pos"></svg></div></div>
@@ -382,7 +431,7 @@ button:disabled{opacity:.6;cursor:wait}
 </section>
 
 <section class="card" id="fragor">
-  <div class="head"><span class="eye">Frågor och svar · För investerare och myndigheter</span><span class="pill">07 / 08</span></div>
+  <div class="head"><span class="eye">Frågor och svar · För investerare och myndigheter</span><span class="pill">08 / 09</span></div>
   <h2>Vanliga frågor</h2>
   <div class="faq">
     <div><h3>Varför inte använda Berget AI eller evroc?</h3><p>De gör tillgången nordisk i dag och kör redan ledande öppna modeller. RIST gör något annat: säkrar att tillgången håller när nya släpp eller nedladdningar stryps, granskar modellerna oberoende och garanterar kapacitet i kris genom beredskapsavtal.</p></div>
@@ -400,7 +449,7 @@ button:disabled{opacity:.6;cursor:wait}
 </section>
 
 <section class="card" id="kontakt">
-  <div class="head"><span class="eye">Kontakt</span><span class="pill">08 / 08</span></div>
+  <div class="head"><span class="eye">Kontakt</span><span class="pill">09 / 09</span></div>
   <h2>Var med och bygg Nordens AI-beredskap</h2>
   <p>Fyll i formuläret eller mejla <a href="mailto:kontakt@ristai.se">kontakt@ristai.se</a>.</p>
   <form id="f" novalidate>
@@ -718,6 +767,45 @@ reset();
 // Starta först när hela grafen syns, under den fasta menyn
 if('IntersectionObserver'in window){const nh=(document.querySelector('nav')||{}).offsetHeight||0;
  const io=new IntersectionObserver(es=>{const e=es[0],need=Math.min(1,(innerHeight-nh)/e.boundingClientRect.height)-.01;if(e.isIntersecting&&e.intersectionRatio>=need){io.disconnect();play()}},{threshold:[...Array(21).keys()].map(i=>i/20),rootMargin:'-'+nh+'px 0px 0px 0px'});io.observe(sc)}else play();
+})();
+</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),API='https://api.ristai.se';
+const SYS="Du är Rist Hugin1, en analysassistent för svenska och nordiska noterade bolag. Du bedömer hur en aktie sannolikt rör sig mot index efter en nyhet, bara utifrån nyheten, prisbilden och nyckeltalen du får. Du anger sannolikheter, inte säkerheter. Hitta aldrig på siffror. Du ger inga köp- eller säljråd. Du avslutar alltid med att prognosen bara är en bedömning och inte en investeringsrekommendation.";
+const FRAGA="Händelse: order eller avtal, publicerad före handel\nBolag: Bolaget, Small Cap, industri\nNyhet:\n---\nBolaget tecknar ramavtal värt cirka 120 MSEK\nBolaget har tecknat ett treårigt ramavtal med en nordisk energikund. Avtalet beräknas vara värt cirka 120 MSEK, och de första leveranserna sker under andra kvartalet.\n---\nPrisbild till och med stängningen före händelsen:\n- Överavkastning mot index: 1 dag +0,4 %, 5 dagar -1,2 %, 20 dagar +3,5 %, 60 dagar +6,0 %\n- Indexets avkastning: 5 dagar +0,8 %, 20 dagar +1,9 %\n- Daglig volatilitet i överavkastningen (60 dagar): 2,1 %\n- Gräns för upp och ned (en halv standardavvikelse): 3 dagar ±1,8 %, 10 dagar ±3,3 %, 30 dagar ±5,8 %\n- Kurs mot 50-dagars medelvärde: +4,2 %\n- Kurs mot 200-dagars medelvärde: +9,8 %\n- RSI 14 dagar: 58\n- Kurs mot 52-veckorshögsta: -12,4 %\n- Omsättning senaste 5 dagarna mot 60-dagarssnitt: 1,3 gånger\nNyckeltal kända före händelsen:\n- Börsvärde (MSEK): 2 400\n- P/E, rullande 12 månader: 18,2\nUppgift: Bedöm aktiens rörelse mot index från stängningen före händelsen till stängningen 3, 10 och 30 handelsdagar senare, där händelsedagen är dag 1. Upp betyder en överavkastning över periodens gräns i prisbilden (en halv standardavvikelse), ned under minus gränsen, annars neutral. Svara exakt i formatet, som ren text utan markdown:\n3 dagar: upp X %, neutral Y %, ned Z %\n10 dagar: upp X %, neutral Y %, ned Z %\n30 dagar: upp X %, neutral Y %, ned Z %\nX, Y och Z är hela procent, delbara med 5, mellan 5 och 80, och summerar till 100 på varje rad.\nMotivering: 3–6 meningar på svenska, på en rad. Bolaget är anonymiserat: nämn eller gissa inte vilket bolag det är. Använd bara siffror som står i underlaget. Avsluta med denna rad:\nPrognosen är bara en bedömning och ska inte ses som en investeringsrekommendation enligt EU:s marknadsmissbruksförordning (MAR).";
+const exempel=k=>`# pip install openai
+from openai import OpenAI
+
+klient = OpenAI(base_url="https://api.ristai.se/v1", api_key="${k}")
+
+SYSTEM = ${JSON.stringify(SYS)}
+FRAGA = ${JSON.stringify(FRAGA)}
+
+svar = klient.chat.completions.create(
+    model="rist/hugin-1",
+    reasoning_effort="low",
+    messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": FRAGA}],
+)
+print(svar.choices[0].message.content)`;
+const b=$('db'),st=$('ds');if(!b)return;
+const kvar=()=>fetch(API+'/demo-nyckel/status').then(r=>r.json()).then(d=>{if(!$('dr').hidden||d.oppen!==false)return;st.textContent='Kvoten för demonycklar är fylld just nu. Välkommen tillbaka senare.';b.disabled=true}).catch(()=>{});
+kvar();
+b.addEventListener('click',async()=>{
+  if(!$('dv').checked){st.textContent='Godkänn villkoren först.';return}
+  b.disabled=true;st.textContent='Skapar nyckeln…';
+  try{
+    const r=await fetch(API+'/demo-nyckel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({villkor:true,webbplats:$('dw').value})});
+    const d=await r.json();
+    if(!r.ok){st.textContent=d.fel||'Det gick inte att skapa en nyckel.';b.disabled=false;return}
+    $('dk').textContent=d.nyckel;
+    const t=d.giltig_till?new Date(d.giltig_till).toLocaleDateString('sv-SE'):'';
+    $('dg').textContent=`Gäller till ${t} och för upp till ${d.budget_usd} USD. Bas-URL: ${d.bas_url}. Modell: rist/hugin-1. Spara nyckeln, den visas bara nu.`;
+    $('dx').textContent=exempel(d.nyckel);
+    $('dr').hidden=false;st.textContent='';b.style.display='none';
+  }catch(e){st.textContent='Det gick inte att nå api.ristai.se. Försök igen senare.';b.disabled=false}
+});
+$('dc').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('dk').textContent);$('dc').textContent='Kopierad'}catch(e){$('dc').textContent='Markera och kopiera'}});
 })();
 </script>
 </body>
