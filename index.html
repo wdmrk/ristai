@@ -194,7 +194,20 @@ button:disabled{opacity:.6;cursor:wait}
 .kryss input{width:20px;height:20px;flex:none;accent-color:#111}
 .nyckel{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
 .nyckel code{font:13px "JetBrains Mono",monospace;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 12px;overflow-wrap:anywhere;flex:1 1 260px}
-#dr label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-top:14px}
+.knappar{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.chatt{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.msg{max-width:92%;padding:10px 14px;border-radius:10px;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
+.msg.du{align-self:flex-end;background:color-mix(in srgb,var(--lime) 38%,var(--card));color:var(--ink);border:1px solid var(--line);white-space:pre-wrap}
+.msg.h{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--lime)}
+.msg.h{overflow-x:auto}.msg.h table{border-collapse:collapse;font-size:13.5px;margin:6px 0}.msg.h th,.msg.h td{border:1px solid var(--line);padding:4px 7px;text-align:left;vertical-align:top}
+.msg.h p{margin:0 0 6px;font-size:14.5px}.msg.h h4{font-size:15px;margin:10px 0 4px}.msg.h ul{margin:4px 0 6px 18px;padding:0}.msg.h li{margin:2px 0}
+.msg .vem{display:block;font:600 11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:4px}
+.msg.vantar{color:var(--mut);font-style:italic}
+.inmatning{border:1px dashed var(--edge);border-radius:10px;padding:10px 12px;background:var(--card)}
+.inmatning textarea{width:100%;font:15px/1.45 Inter,sans-serif;padding:8px 10px;border:1px solid var(--mut);border-radius:4px;background:var(--card);color:var(--ink);resize:vertical;margin:4px 0 8px}
+.inmatning textarea:focus{outline:3px solid var(--lime);outline-offset:2px}
+.btn.lank{background:none;border-color:var(--edge)}
+.inmatning label,#dr label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-top:14px}
 #dr pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px;font:12px/1.5 "JetBrains Mono",monospace;max-height:340px}
 @media(max-width:900px){.modell{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -307,7 +320,7 @@ button:disabled{opacity:.6;cursor:wait}
       <p>Nyckeln fungerar mot api.ristai.se med modellen <code>rist/hugin-1</code> i 14 dagar och för användning upp till 5 USD.</p>
       <label class="kryss"><input type="checkbox" id="dv"> Jag godkänner villkoren nedan.</label>
       <input type="text" id="dw" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn" id="db" type="button">Skapa demonyckel</button>
+      <div class="knappar"><button class="btn" id="db" type="button">Skapa demonyckel</button><button class="btn" id="dp" type="button">Pröva här</button></div>
       <p id="ds" class="note" aria-live="polite"></p>
       <div id="dr" hidden>
         <label for="dk">Din demonyckel</label>
@@ -315,6 +328,17 @@ button:disabled{opacity:.6;cursor:wait}
         <p class="note" id="dg"></p>
         <label for="dx">Exempel i Python med ett påhittat underlag</label>
         <pre><code id="dx"></code></pre>
+      </div>
+      <div id="dpr" hidden>
+        <p class="note" id="dpi"></p>
+        <div class="chatt" id="dch" aria-live="polite">
+          <div class="inmatning" id="din">
+            <label for="dq">Din fråga</label>
+            <textarea id="dq" rows="8"></textarea>
+            <div class="knappar"><button class="btn" type="button" id="dqs">Fråga Hugin1</button><button class="btn lank" type="button" id="dqr" hidden>Börja om</button></div>
+          </div>
+        </div>
+        <p class="note" id="dqst" aria-live="polite"></p>
       </div>
       <details class="how"><summary>Villkor och personuppgifter</summary><div class="priv">
         <p>Demonyckeln är till för att prova tekniken. Dela den inte. Vi kan stänga av en nyckel som missbrukas.</p>
@@ -788,23 +812,75 @@ svar = klient.chat.completions.create(
     messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": FRAGA}],
 )
 print(svar.choices[0].message.content)`;
-const b=$('db'),st=$('ds');if(!b)return;
-const kvar=()=>fetch(API+'/demo-nyckel/status').then(r=>r.json()).then(d=>{if(!$('dr').hidden||d.oppen!==false)return;st.textContent='Kvoten för demonycklar är fylld just nu. Välkommen tillbaka senare.';b.disabled=true}).catch(()=>{});
-kvar();
-b.addEventListener('click',async()=>{
+const b=$('db'),bp=$('dp'),st=$('ds');if(!b)return;
+const LS='ristai-demo';let nyckel=null;
+try{const x=JSON.parse(localStorage.getItem(LS)||'null');if(x&&x.nyckel&&(!x.giltig_till||new Date(x.giltig_till)>new Date()))nyckel=x}catch(e){}
+const stang=()=>{b.disabled=true;bp.disabled=true;st.textContent='Kvoten för demonycklar är fylld just nu. Välkommen tillbaka senare.'};
+if(!nyckel)fetch(API+'/demo-nyckel/status').then(r=>r.json()).then(d=>{if(d.oppen===false&&!nyckel)stang()}).catch(()=>{});
+const giltig=d=>{const t=d.giltig_till?new Date(d.giltig_till).toLocaleDateString('sv-SE'):'';return `Gäller till ${t} och för upp till ${d.budget_usd} USD.`};
+async function hamta(){
+  if(nyckel)return nyckel;
+  st.textContent='Skapar en demonyckel…';
+  const r=await fetch(API+'/demo-nyckel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({villkor:true,webbplats:$('dw').value})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok){st.textContent=d.fel||'Det gick inte att skapa en nyckel.';if(r.status===429&&/Kvoten/.test(d.fel||''))stang();return null}
+  nyckel=d;try{localStorage.setItem(LS,JSON.stringify(d))}catch(e){}
+  st.textContent='';return nyckel;
+}
+async function med(knapp,gor){
   if(!$('dv').checked){st.textContent='Godkänn villkoren först.';return}
-  b.disabled=true;st.textContent='Skapar nyckeln…';
+  st.textContent='';knapp.disabled=true;
+  try{const d=await hamta();if(!d){knapp.disabled=false;return}gor(d);knapp.style.display='none'}
+  catch(e){st.textContent='Det gick inte att nå api.ristai.se. Försök igen senare.';knapp.disabled=false}
+}
+b.addEventListener('click',()=>med(b,d=>{
+  $('dk').textContent=d.nyckel;
+  $('dg').textContent=`${giltig(d)} Bas-URL: ${d.bas_url}. Modell: rist/hugin-1. Spara nyckeln.`;
+  $('dx').textContent=exempel(d.nyckel);$('dr').hidden=false;
+}));
+bp.addEventListener('click',()=>med(bp,d=>{
+  if(!$('dq').value)$('dq').value=KORT;
+  $('dpi').textContent=`Frågorna körs med din demonyckel. ${giltig(d)}`;
+  $('dpr').hidden=false;$('dq').focus();
+}));
+const KORT='Ett litet industribolag meddelar före börsöppning att det har tecknat ett treårigt ramavtal med en nordisk energikund, värt cirka 120 MSEK, ungefär 5 procent av börsvärdet. Leveranserna börjar under nästkommande kvartal.\n\nAktien har gått 3,5 procent bättre än index de senaste 20 dagarna, RSI är 58 och kursen ligger 12 procent under årshögsta. Bolaget är lönsamt med marginaler över branschsnittet och väntas växa vinsten med 10% nästa år. P/E-talet för nästa års vinst är 18x.\n\nBaserat på data för den nordiska marknaden, hur är det sannolikt att aktien rör sig i relation till index på 3, 10 och 30 handelsdagar efter nyheten?';
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const inl=t=>t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<i>$2</i>');
+const md=t=>{let ut='',lista=false,tab=0;for(const r of esc(t).split('\n')){const li=r.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)/),h=r.match(/^#{1,4}\s+(.*)/),tr=/^\s*\|.*\|\s*$/.test(r);
+  if(tab&&!tr){ut+='</table>';tab=0}
+  if(tr){if(/^\s*\|[\s:|-]+\|\s*$/.test(r))continue;const c=r.trim().slice(1,-1).split('|').map(x=>inl(x.trim()));
+    if(!tab){ut+='<table><tr>'+c.map(x=>'<th>'+x+'</th>').join('')+'</tr>';tab=1}else ut+='<tr>'+c.map(x=>'<td>'+x+'</td>').join('')+'</tr>';continue}
+  if(li){if(!lista){ut+='<ul>';lista=true}ut+='<li>'+inl(li[1])+'</li>';continue}
+  if(lista){ut+='</ul>';lista=false}
+  if(!r.trim()||/^\s*-{3,}\s*$/.test(r))continue;
+  ut+=h?'<h4>'+inl(h[1])+'</h4>':'<p>'+inl(r)+'</p>'}
+  return ut+(lista?'</ul>':'')+(tab?'</table>':'')};
+const CHATT=SYS+' I den här chatten svarar du kort och tydligt, med högst cirka 150 ord, utan tabeller.';
+let samtal=[],tok=0;
+function bubbla(roll,text){const d=document.createElement('div');d.className='msg '+(roll==='user'?'du':'h');
+  d.innerHTML='<span class="vem">'+(roll==='user'?'Du':'Rist Hugin1')+'</span>'+(roll==='user'?esc(text):md(text));
+  $('dch').insertBefore(d,$('din'));return d}
+async function skicka(){
+  const q=$('dq').value.trim(),s=$('dqst'),k=$('dqs');if(!q||!nyckel)return;
+  const ub=bubbla('user',q);samtal.push({role:'user',content:q});$('dq').value='';
+  const v=bubbla('assistant','');v.classList.add('vantar');v.insertAdjacentHTML('beforeend','<p>Hugin1 tänker…</p>');
+  k.disabled=true;s.textContent='';$('din').scrollIntoView({block:'nearest'});
   try{
-    const r=await fetch(API+'/demo-nyckel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({villkor:true,webbplats:$('dw').value})});
-    const d=await r.json();
-    if(!r.ok){st.textContent=d.fel||'Det gick inte att skapa en nyckel.';b.disabled=false;return}
-    $('dk').textContent=d.nyckel;
-    const t=d.giltig_till?new Date(d.giltig_till).toLocaleDateString('sv-SE'):'';
-    $('dg').textContent=`Gäller till ${t} och för upp till ${d.budget_usd} USD. Bas-URL: ${d.bas_url}. Modell: rist/hugin-1. Spara nyckeln, den visas bara nu.`;
-    $('dx').textContent=exempel(d.nyckel);
-    $('dr').hidden=false;st.textContent='';b.style.display='none';
-  }catch(e){st.textContent='Det gick inte att nå api.ristai.se. Försök igen senare.';b.disabled=false}
-});
+    const r=await fetch(API+'/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+nyckel.nyckel,'Content-Type':'application/json'},
+      body:JSON.stringify({model:'rist/hugin-1',reasoning_effort:'low',max_tokens:1500,messages:[{role:'system',content:CHATT},...samtal.slice(-12)]})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok){const m=JSON.stringify(d).toLowerCase();v.remove();ub.remove();samtal.pop();$('dq').value=q;
+      s.textContent=r.status===401?'Nyckeln gäller inte längre.':m.includes('budget')?'Nyckelns budget på 5 USD är förbrukad.':r.status===429?'För många frågor på kort tid. Vänta en minut och försök igen.':'Något gick fel. Försök igen om en stund.';return}
+    const svar=(d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content)||'(Inget svar.)';
+    v.classList.remove('vantar');v.innerHTML='<span class="vem">Rist Hugin1</span>'+md(svar);samtal.push({role:'assistant',content:svar});
+    tok+=(d.usage&&d.usage.total_tokens)||0;s.textContent=`Samtalet har använt ${tok} token av din budget.`;
+    $('dq').placeholder='Ställ en följdfråga …';$('dqr').hidden=false;
+  }catch(e){v.remove();ub.remove();samtal.pop();$('dq').value=q;s.textContent='Det gick inte att nå api.ristai.se. Försök igen senare.'}
+  finally{k.disabled=false;$('din').scrollIntoView({block:'nearest'});$('dq').focus()}
+}
+$('dqs').addEventListener('click',skicka);
+$('dq').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();skicka()}});
+$('dqr').addEventListener('click',()=>{samtal=[];tok=0;$('dch').querySelectorAll('.msg').forEach(m=>m.remove());$('dqst').textContent='';$('dq').placeholder='';$('dq').value=KORT;$('dqr').hidden=true;$('dq').focus()});
 $('dc').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('dk').textContent);$('dc').textContent='Kopierad'}catch(e){$('dc').textContent='Markera och kopiera'}});
 })();
 </script>
