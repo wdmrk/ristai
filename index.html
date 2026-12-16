@@ -184,6 +184,7 @@ button:disabled{opacity:.6;cursor:wait}
 @media(max-width:900px){.faq{grid-template-columns:minmax(0,1fr)}.top,.two,.deb,.calc{grid-template-columns:minmax(0,1fr)}.cols,.phases{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:1140px){.fig{min-height:620px}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font:400 12px "JetBrains Mono",monospace}.tl li{grid-template-columns:minmax(0,1fr) auto}.tl li>div{grid-column:1/-1}form{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:minmax(0,1fr)}.head .pill{display:none}}
+html{overflow-x:clip}
 .modell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px;margin-top:8px}
 .fakta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:14px 0 12px;font-size:15px}
 .fakta dt{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding-top:3px}
@@ -204,7 +205,7 @@ button:disabled{opacity:.6;cursor:wait}
 .msg .vem{display:block;font:600 11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:4px}
 .msg.vantar{color:var(--mut);font-style:italic}
 .inmatning{border:1px dashed var(--edge);border-radius:10px;padding:10px 12px;background:var(--card)}
-.inmatning textarea{width:100%;font:15px/1.45 Inter,sans-serif;padding:8px 10px;border:1px solid var(--mut);border-radius:4px;background:var(--card);color:var(--ink);resize:none;overflow-y:hidden;margin:4px 0 8px;display:block}
+.inmatning textarea{width:100%;font:16px/1.45 Inter,sans-serif;padding:8px 10px;border:1px solid var(--mut);border-radius:4px;background:var(--card);color:var(--ink);resize:none;overflow-y:hidden;margin:4px 0 8px;display:block}
 .inmatning textarea:focus{outline:3px solid var(--lime);outline-offset:2px}
 .btn.lank{background:none;border-color:var(--edge)}
 .inmatning label,#dr label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-top:14px}
@@ -809,7 +810,7 @@ if('IntersectionObserver'in window){const nh=(document.querySelector('nav')||{})
 (()=>{
 const $=id=>document.getElementById(id),API='https://api.ristai.se';
 const SYS="Du är Rist Hugin1, en analysassistent för svenska och nordiska noterade bolag. Du bedömer hur en aktie sannolikt rör sig mot index efter en nyhet, bara utifrån nyheten, prisbilden och nyckeltalen du får. Du anger sannolikheter, inte säkerheter. Hitta aldrig på siffror. Du ger inga köp- eller säljråd. Du avslutar alltid med att prognosen bara är en bedömning och inte en investeringsrekommendation.";
-const FRAGA="Händelse: order eller avtal, publicerad före handel\nBolag: Bolaget, Small Cap, industri\nNyhet:\n---\nBolaget tecknar ramavtal värt cirka 120 MSEK\nBolaget har tecknat ett treårigt ramavtal med en nordisk energikund. Avtalet beräknas vara värt cirka 120 MSEK, och de första leveranserna sker under andra kvartalet.\n---\nPrisbild till och med stängningen före händelsen:\n- Överavkastning mot index: 1 dag +0,4 %, 5 dagar -1,2 %, 20 dagar +3,5 %, 60 dagar +6,0 %\n- Indexets avkastning: 5 dagar +0,8 %, 20 dagar +1,9 %\n- Daglig volatilitet i överavkastningen (60 dagar): 2,1 %\n- Gräns för upp och ned (en halv standardavvikelse): 3 dagar ±1,8 %, 10 dagar ±3,3 %, 30 dagar ±5,8 %\n- Kurs mot 50-dagars medelvärde: +4,2 %\n- Kurs mot 200-dagars medelvärde: +9,8 %\n- RSI 14 dagar: 58\n- Kurs mot 52-veckorshögsta: -12,4 %\n- Omsättning senaste 5 dagarna mot 60-dagarssnitt: 1,3 gånger\nNyckeltal kända före händelsen:\n- Börsvärde (MSEK): 2 400\n- P/E, rullande 12 månader: 18,2\nUppgift: Bedöm aktiens rörelse mot index från stängningen före händelsen till stängningen 3, 10 och 30 handelsdagar senare, där händelsedagen är dag 1. Upp betyder en överavkastning över periodens gräns i prisbilden (en halv standardavvikelse), ned under minus gränsen, annars neutral. Svara exakt i formatet, som ren text utan markdown:\n3 dagar: upp X %, neutral Y %, ned Z %\n10 dagar: upp X %, neutral Y %, ned Z %\n30 dagar: upp X %, neutral Y %, ned Z %\nX, Y och Z är hela procent, delbara med 5, mellan 5 och 80, och summerar till 100 på varje rad.\nMotivering: 3–6 meningar på svenska, på en rad. Bolaget är anonymiserat: nämn eller gissa inte vilket bolag det är. Använd bara siffror som står i underlaget. Avsluta med denna rad:\nPrognosen är bara en bedömning och ska inte ses som en investeringsrekommendation enligt EU:s marknadsmissbruksförordning (MAR).";
+const FRAGA="Ett litet industribolag meddelar före börsöppning att det har tecknat ett treårigt ramavtal med en nordisk energikund, värt cirka 120 MSEK, ungefär 5 procent av börsvärdet. Leveranserna börjar under nästkommande kvartal.\n\nAktien har gått 3,5 procent bättre än index de senaste 20 dagarna, RSI är 58 och kursen ligger 12 procent under årshögsta. Bolaget är lönsamt med marginaler över branschsnittet och väntas växa vinsten med 10% nästa år. P/E-talet för nästa års vinst är 18x.\n\nBaserat på data för den nordiska marknaden, bedöm aktiens rörelse mot index från öppningen på 3, 10 och 30 handelsdagar efter nyheten? Ange dina bedömningar i % och en ranking av konfidens på skala 1 till 10.";
 const exempel=k=>`# pip install openai
 from openai import OpenAI
 
@@ -855,7 +856,7 @@ bp.addEventListener('click',()=>med(bp,d=>{
   $('dpi').textContent=`Frågorna körs med din demonyckel. ${giltig(d)}`;
   $('dpr').hidden=false;vax();$('dq').focus();
 }));
-const KORT='Ett litet industribolag meddelar före börsöppning att det har tecknat ett treårigt ramavtal med en nordisk energikund, värt cirka 120 MSEK, ungefär 5 procent av börsvärdet. Leveranserna börjar under nästkommande kvartal.\n\nAktien har gått 3,5 procent bättre än index de senaste 20 dagarna, RSI är 58 och kursen ligger 12 procent under årshögsta. Bolaget är lönsamt med marginaler över branschsnittet och väntas växa vinsten med 10% nästa år. P/E-talet för nästa års vinst är 18x.\n\nBaserat på data för den nordiska marknaden, hur är det sannolikt att aktien rör sig i relation till index på 3, 10 och 30 handelsdagar efter nyheten?';
+const KORT=FRAGA;
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const inl=t=>t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<i>$2</i>');
 const md=t=>{let ut='',lista=false,tab=0;for(const r of esc(t).split('\n')){const li=r.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)/),h=r.match(/^#{1,4}\s+(.*)/),tr=/^\s*\|.*\|\s*$/.test(r);
