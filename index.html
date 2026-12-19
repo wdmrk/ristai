@@ -508,6 +508,7 @@ html{overflow-x:clip}
 <section class="card">
   <div class="head"><span class="eye">Källor</span></div>
   <ol class="src-list">
+    <li><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Expanding our safeguards on AI research, Anthropic (18 dec 2026)</a></li>
     <li><a href="https://www.crowdfundinsider.com/2026/12/328787-bipartisan-trace-act-would-require-kyc-identity-checks-for-users-of-open-weight-ai-models-and-hacking-tools/">TRACE Act, Crowdfund Insider (dec 2026)</a></li>
     <li><a href="https://explainx.ai/blog/trace-act-gottheimer-moolenaar-open-weight-model-kyc-hugging-face-github-claimed-vs-verified-december-2026">TRACE Act: påstått och verifierat, ExplainX</a></li>
     <li><a href="https://www.skadden.com/insights/publications/2026/06/new-ai-executive-order">Exekutiv order 2 juni 2026, Skadden</a></li>
@@ -561,7 +562,8 @@ const events=[
  ['27 jul 2026','EU','eu','EU:s Digital Omnibus om AI träder i kraft. Kraven för högrisksystem skjuts fram, men skyldigheterna för generella AI-modeller ligger kvar för den som tillhandahåller eller anpassar dem.','Orrick'],
  ['16 okt 2026','Kina','cn','Handels- och vetenskapsministerierna föreslår exportkontroll på 23 AI-teknologier, bland dem stora modeller. API-åtkomst skiljs från överföring av själva tekniken. Uppgiften bygger på en enda källa.','Nvidias utvecklarforum, The Decoder'],
  ['Okt 2026','USA','us','Labbens program för ”trusted access” gör de mest cyberkapabla modellerna till ett privilegium med oklara geografiska villkor.','Cloud Security Alliance'],
- ['9 dec 2026','USA','us','TRACE Act läggs fram av Josh Gottheimer (D) och John Moolenaar (R): plattformar som Hugging Face och GitHub ska identitetskontrollera den som laddar upp eller ned modeller med koppling till Kina, Iran och Nordkorea, samt modeller över gränser som handelsdepartementet sätter. Böter på upp till 50 000 dollar för plattformar och 10 000 för användare har rapporterats. Inte antagen, lagtexten ännu inte publicerad.','Crowdfund Insider, ExplainX']
+ ['9 dec 2026','USA','us','TRACE Act läggs fram av Josh Gottheimer (D) och John Moolenaar (R): plattformar som Hugging Face och GitHub ska identitetskontrollera den som laddar upp eller ned modeller med koppling till Kina, Iran och Nordkorea, samt modeller över gränser som handelsdepartementet sätter. Böter på upp till 50 000 dollar för plattformar och 10 000 för användare har rapporterats. Inte antagen, lagtexten ännu inte publicerad.','Crowdfund Insider, ExplainX'],
+ ['18 dec 2026','USA','us','Anthropic begränsar användningen av Claude för AI-forskning. Från nästa Opus-modell blockeras arbete med förträning av stora språkmodeller, som träningsdata, arkitekturer och skalning, för alla användare. Sedan Fable 5.2 tränas de publika modellerna dessutom så att de blir långsammare bättre på AI-forskning. Fler blockeringar väntas, möjligen även för förstärkningsinlärning. Anthropics egna forskningsmodeller har inte dessa gränser.','Anthropic']
 ];
 q('tl').innerHTML=events.map(e=>`<li><time>${e[0]}</time><span class="rg ${e[2]}">${e[1]}</span><div><p>${e[3]}</p><span class="src">Källa: ${e[4]}</span></div></li>`).join('');
 
